@@ -235,7 +235,7 @@ se e' cambiata.
 Ogni migrazione porta **in codice** la fonte che la giustifica (ISTAT AVQ 2024,
 Consumi energetici 2021, Dotazioni 2024, ETHOS.ActivityAssure). Il registro
 leggibile, modifica per modifica, e' il §13 di
-[REPORT_VALIDAZIONE_LPG.md](../REPORT_VALIDAZIONE_LPG.md).
+[REPORT_VALIDAZIONE_LPG.md](../docs/validazione/REPORT_VALIDAZIONE_LPG.md).
 
 **Attenzione**: `PRAGMA integrity_check` verifica la struttura SQLite, non la
 coerenza semantica del catalogo. Un catalogo che passa il check puo' comunque

@@ -62,7 +62,7 @@ fase futura.
 > metodi proseguono e il giro arriva in fondo. L'ottimizzazione descritta qui
 > sopra resta **aperta**: servirebbe ancora per accorciare la fascia 16-18
 > membri, dove i tre metodi girano ma costano. Dettagli in
-> [README §14.1](../../README.md).
+> [README §14.1](../../docs/MANUALE.md).
 
 ## 2. Bug trovato e corretto in MAIN.m
 

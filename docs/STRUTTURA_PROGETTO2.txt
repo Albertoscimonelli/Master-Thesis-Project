@@ -12,7 +12,7 @@
  MAIN2.m. Ogni file elencato serve a MAIN2.m, direttamente o indirettamente,
  oppure a produrre i suoi dati di ingresso o a leggerne i risultati. MAIN.m e
  i file che usa solo lui non sono descritti: compaiono con una riga ciascuno
- nell'Appendice A. La mappa storica che li descrive e' STRUTTURA_PROGETTO.txt.
+ nell'Appendice A. La mappa storica che li descrive e' storico/STRUTTURA_PROGETTO.txt.
 
  STATO AL 3 NOVEMBRE 2026: simulazioni e analisi finite. I risultati della tesi
  sono le repliche dei partecipanti r01-r20 (README 7.12-7.13); i run del 13-28
@@ -63,7 +63,7 @@ DOVE SONO I RISULTATI
   outputs/repliche/unito/aggregato/        numeri (sintesi.md, robustezza.csv, ...)
   outputs/tesi_finale/                     figure, tabelle LaTeX, numeri_tesi.tex
   outputs/report/RISULTATI_repliche_2026-11-03.html   rapporto commentato
-  Lettura dei numeri: sezione 10 di questo file e README.md par. 7.13.
+  Lettura dei numeri: sezione 10 di questo file e docs/MANUALE.md par. 7.13.
 
 
 ================================================================================
@@ -76,9 +76,11 @@ Solo cio' che serve a MAIN2.m o ai suoi dati di ingresso.
 Project/
 |
 |-- MAIN2.m                             ENTRY POINT MATLAB (sezione 4)
-|-- README.md                           Panoramica, metodi, indicatori, risultati
-|-- STRUTTURA_PROGETTO2.txt             Questo file
-|-- GUIDA_modelli_distribuzione.md      Derivazione matematica dei modelli di
+|-- README.md                           Guida breve: dove trovare cosa
+|-- CLAUDE.md                           Guida rapida per Claude
+|-- docs/MANUALE.md                     Panoramica, metodi, indicatori, risultati
+|-- docs/STRUTTURA_PROGETTO2.txt        Questo file
+|-- docs/GUIDA_modelli_distribuzione.md Derivazione matematica dei modelli di
 |                                       ripartizione e degli indicatori
 |-- DATA_SOURCES.md                     Fonti di reddito e spesa gas nelle schede,
 |                                       assunzioni e limiti dell'arricchimento
@@ -1139,10 +1141,10 @@ riepilogo di fine batch.
             soglia); riferimento_istat.py e tipologie_famiglie.py le
             calibrazioni ISTAT e la composizione delle societa';
             valida_domestici.py, curva_numerosita.py, confronta_societa.py e
-            confronta_profili.py misurano. Documento: REPORT_VALIDAZIONE_LPG.md.
+            confronta_profili.py misurano. Documento: docs/validazione/REPORT_VALIDAZIONE_LPG.md.
   ramp_db/  Gemello non domestico: livello mensile da ARERA per ATECO e
             classe BTA, forma oraria dai profili standard GSE.
-            Documento: REPORT_VALIDAZIONE_RAMP.md.
+            Documento: docs/validazione/REPORT_VALIDAZIONE_RAMP.md.
   La validazione della societa' a cento famiglie e' in
   outputs/report/validazione_lombardia100.md.
 
@@ -1507,9 +1509,9 @@ RIPARTIRE DA UN RUN SALVATO
   PV_Generation/ (altri file)      export PVsyst dei primi studi
   outputs/tables/, outputs/report/report_completo.*,
   outputs/report/griglia_recap.html  risultati di MAIN.m
-  STRUTTURA_PROGETTO.txt           mappa storica del progetto, con MAIN.m
-  AUDIT_REPORT.md                  audit del 10 luglio 2026
-  CONTESTO_*.md, REPORT_VALIDAZIONE_FASE2.md  appunti e report intermedi
+  storico/STRUTTURA_PROGETTO.txt   mappa storica del progetto, con MAIN.m
+  storico/AUDIT_REPORT.md          audit del 10 luglio 2026
+  storico/CONTESTO_*.md, validazione/REPORT_VALIDAZIONE_FASE2.md  appunti e report
                                    della validazione dei profili
 
 ================================================================================

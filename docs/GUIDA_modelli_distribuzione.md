@@ -32,7 +32,7 @@ Riguarda i quindici metodi di ripartizione dei ricavi della comunità energetica
     (eq. 11-15) — ⚠ **implementazione provvisoria su dati segnaposto**, vedi §17
 
 > **Nota:** le sezioni 2 e 3 sotto trattano in dettaglio Shapley e Nucleolo; il Nash
-> Bargaining è documentato nel codice ([`nash_bargaining_cer.m`](nash_bargaining_cer.m), che ne
+> Bargaining è documentato nel codice ([`nash_bargaining_cer.m`](../nash_bargaining_cer.m), che ne
 > spiega per esteso derivazione e adattamento al gioco CER) più che in questa guida — non ha
 > ancora una sezione matematica dedicata qui. Il Variance Least Core ha invece la sua sezione
 > completa (§7). Equal Split e Proportional to Consumption, essendo regole elementari senza
@@ -62,41 +62,41 @@ Riguarda i quindici metodi di ripartizione dei ricavi della comunità energetica
 
 | File | Ruolo |
 |------|-------|
-| [`cer_coalition_values.m`](cer_coalition_values.m) | Costruisce la **funzione caratteristica** `v(S)`, condivisa da tutti i metodi |
-| [`shapley_cer.m`](shapley_cer.m) | Calcola lo **Shapley value** dalla `v(S)` |
-| [`nucleolus_cer.m`](nucleolus_cer.m) | Calcola il **Nucleolo** dalla `v(S)` (LP sequenziali) |
-| [`nash_bargaining_cer.m`](nash_bargaining_cer.m) | Calcola il **Nash Bargaining** dalla `v(S)` (forma chiusa) |
-| [`variance_least_core_cer.m`](variance_least_core_cer.m) | Calcola il **Variance Least Core** per **row-generation**, valutando `v(K)` su richiesta |
-| [`equal_split_cer.m`](equal_split_cer.m) | Calcola l'**Equal Split**: `v(N)` diviso in parti uguali tra gli utenti |
-| [`proportional_consumption_cer.m`](proportional_consumption_cer.m) | Calcola il **Proportional to Consumption**: `v(N)` diviso in base al consumo nelle ore utili |
-| [`remuneration_model1_cer.m`](remuneration_model1_cer.m) | Calcola il **Remuneration Model 1**: split α/β tra classe consumatori e classe produttori/prosumer, pesato sulla potenza contrattuale |
-| [`cascading_tree_cer.m`](cascading_tree_cer.m) | Calcola il **Cascading Tree**: `v(N)` scomposto ricorsivamente in un albero di categorie |
-| [`weighted_solidarity_cer.m`](weighted_solidarity_cer.m) | Calcola il **Weighted Solidarity**: peso tecnico+solidarietà, coefficienti scelti su fronte di Pareto |
-| [`pearson_key_cer.m`](pearson_key_cer.m) | Calcola la **Pearson Key** (M3): chiave dinamica sulla correlazione di Pearson giornaliera |
-| [`pearson_sharing_key_cer.m`](pearson_sharing_key_cer.m) | Calcola la **Pearson-Sharing Rate** (M5): combinazione pesata α/β di Pearson e sharing rate |
-| [`pearson_hourly_key.m`](pearson_hourly_key.m) | Peso grezzo di Pearson: coefficiente giornaliero, rimappato in `[0,1]`, espanso alle 24 ore |
-| [`sharing_rate_key.m`](sharing_rate_key.m) | Peso grezzo dello **sharing rate** (M4, eq. 5): componente interna di M5 |
-| [`normalize_key_rows.m`](normalize_key_rows.m) | Normalizzazione oraria della chiave (eq. 4), `Σ_i r(t,i) = 1` |
-| [`allocate_shared_energy.m`](allocate_shared_energy.m) | Ripartizione oraria dell'**energia** condivisa con cap al consumo (algoritmo di Fig. 2), comune a M3 e M5 |
-| [`similarity_utilization_cer.m`](similarity_utilization_cer.m) | Calcola la **Similarity-Utilization**: chiave giornaliera `θ·η` (similarità coseno × fattore di utilizzo) |
-| [`marginal_contribution_cer.m`](marginal_contribution_cer.m) | Calcola la **Marginal Contribution**: solo l'ultimo contributo marginale `v(N) − v(N\{i})`, normalizzato |
-| [`stratified_expected_value_cer.m`](stratified_expected_value_cer.m) | Calcola la **Stratified Expected Value**: un contributo marginale per strato, stimato su un utente fittizio medio |
-| [`adaptive_sampling_shapley_cer.m`](adaptive_sampling_shapley_cer.m) | Calcola l'**Adaptive Sampling Shapley**: campionamento stratificato adattivo (unico metodo stocastico) |
-| [`cer_shared_value.m`](cer_shared_value.m) | `v` di **una** coalizione dai suoi profili aggregati, valutata su richiesta in `O(H)`: helper comune ai tre metodi sopra |
-| [`tri_level_ep_cer.m`](tri_level_ep_cer.m) | Calcola il **Tri-level EP**: quota di solidarietà + livello proporzionale + livello di proprietà. ⚠ Contiene tutti i **dati segnaposto** e il registro delle 11 ipotesi |
-| [`lihc_index.m`](lihc_index.m) | Indice **LIHC** booleano (eq. 12) e continuo (eq. 13) — calcolatore puro, senza segnaposto |
-| [`fairness_indicators_lem.m`](fairness_indicators_lem.m) | I sette **indicatori di equità** di Dynge & Cali (MinMax, QoS, EI) su una ripartizione — §18 |
-| [`fairness_index_bm.m`](fairness_index_bm.m) | **Fairness Index** di Casalicchio et al.: distanza dalla distribuzione per contributo — §18 |
-| [`gini_index.m`](gini_index.m) | Indice di **Gini**, condiviso da `weighted_solidarity_cer` (eq. 2.8) e dall'Equality Index (`EI = 1 − Gini`) |
-| [`jain_index.m`](jain_index.m) | Indice di **Jain**, nucleo del Quality of Service (eq. 12 e 18) |
-| [`gini_heterogeneity.m`](gini_heterogeneity.m) | Gini di **eterogeneità** della composizione (Casalicchio eq. 10) — *non* è un Gini di reddito |
-| [`coalition_excess.m`](coalition_excess.m) | **Eccesso di coalizione** (Volpato eq. 23): quali sottogruppi guadagnerebbero di più uscendo dalla CER — §18.6 |
-| [`plot_fairness_indicators.m`](plot_fairness_indicators.m) | Mappa di calore metodi × indicatori, normalizzata per colonna |
-| [`MAIN.m`](MAIN.m) | Sezioni `3a` (costo da rete senza CER, baseline), `3b` (Shapley), `3c` (Nucleolo), `3d` (Nash), `3e` (VLC), `3f` (Equal Split), `3g` (Proportional to Consumption), `3h` (Remuneration Model 1), `3i` (Cascading Tree), `3j` (Weighted Solidarity), `3k` (Pearson Key), `3l` (Pearson-Sharing Rate), `3m` (Similarity-Utilization), `3n` (Marginal Contribution), `3o` (Stratified Expected Value), `3p` (Adaptive Sampling), `3q` (accuratezza delle approssimazioni), `3r` (Tri-level EP), `3s` (confronto), `3t` (**indici di equità**) |
+| [`cer_coalition_values.m`](../cer_coalition_values.m) | Costruisce la **funzione caratteristica** `v(S)`, condivisa da tutti i metodi |
+| [`shapley_cer.m`](../shapley_cer.m) | Calcola lo **Shapley value** dalla `v(S)` |
+| [`nucleolus_cer.m`](../nucleolus_cer.m) | Calcola il **Nucleolo** dalla `v(S)` (LP sequenziali) |
+| [`nash_bargaining_cer.m`](../nash_bargaining_cer.m) | Calcola il **Nash Bargaining** dalla `v(S)` (forma chiusa) |
+| [`variance_least_core_cer.m`](../variance_least_core_cer.m) | Calcola il **Variance Least Core** per **row-generation**, valutando `v(K)` su richiesta |
+| [`equal_split_cer.m`](../equal_split_cer.m) | Calcola l'**Equal Split**: `v(N)` diviso in parti uguali tra gli utenti |
+| [`proportional_consumption_cer.m`](../proportional_consumption_cer.m) | Calcola il **Proportional to Consumption**: `v(N)` diviso in base al consumo nelle ore utili |
+| [`remuneration_model1_cer.m`](../remuneration_model1_cer.m) | Calcola il **Remuneration Model 1**: split α/β tra classe consumatori e classe produttori/prosumer, pesato sulla potenza contrattuale |
+| [`cascading_tree_cer.m`](../cascading_tree_cer.m) | Calcola il **Cascading Tree**: `v(N)` scomposto ricorsivamente in un albero di categorie |
+| [`weighted_solidarity_cer.m`](../weighted_solidarity_cer.m) | Calcola il **Weighted Solidarity**: peso tecnico+solidarietà, coefficienti scelti su fronte di Pareto |
+| [`pearson_key_cer.m`](../pearson_key_cer.m) | Calcola la **Pearson Key** (M3): chiave dinamica sulla correlazione di Pearson giornaliera |
+| [`pearson_sharing_key_cer.m`](../pearson_sharing_key_cer.m) | Calcola la **Pearson-Sharing Rate** (M5): combinazione pesata α/β di Pearson e sharing rate |
+| [`pearson_hourly_key.m`](../pearson_hourly_key.m) | Peso grezzo di Pearson: coefficiente giornaliero, rimappato in `[0,1]`, espanso alle 24 ore |
+| [`sharing_rate_key.m`](../sharing_rate_key.m) | Peso grezzo dello **sharing rate** (M4, eq. 5): componente interna di M5 |
+| [`normalize_key_rows.m`](../normalize_key_rows.m) | Normalizzazione oraria della chiave (eq. 4), `Σ_i r(t,i) = 1` |
+| [`allocate_shared_energy.m`](../allocate_shared_energy.m) | Ripartizione oraria dell'**energia** condivisa con cap al consumo (algoritmo di Fig. 2), comune a M3 e M5 |
+| [`similarity_utilization_cer.m`](../similarity_utilization_cer.m) | Calcola la **Similarity-Utilization**: chiave giornaliera `θ·η` (similarità coseno × fattore di utilizzo) |
+| [`marginal_contribution_cer.m`](../marginal_contribution_cer.m) | Calcola la **Marginal Contribution**: solo l'ultimo contributo marginale `v(N) − v(N\{i})`, normalizzato |
+| [`stratified_expected_value_cer.m`](../stratified_expected_value_cer.m) | Calcola la **Stratified Expected Value**: un contributo marginale per strato, stimato su un utente fittizio medio |
+| [`adaptive_sampling_shapley_cer.m`](../adaptive_sampling_shapley_cer.m) | Calcola l'**Adaptive Sampling Shapley**: campionamento stratificato adattivo (unico metodo stocastico) |
+| [`cer_shared_value.m`](../cer_shared_value.m) | `v` di **una** coalizione dai suoi profili aggregati, valutata su richiesta in `O(H)`: helper comune ai tre metodi sopra |
+| [`tri_level_ep_cer.m`](../tri_level_ep_cer.m) | Calcola il **Tri-level EP**: quota di solidarietà + livello proporzionale + livello di proprietà. ⚠ Contiene tutti i **dati segnaposto** e il registro delle 11 ipotesi |
+| [`lihc_index.m`](../lihc_index.m) | Indice **LIHC** booleano (eq. 12) e continuo (eq. 13) — calcolatore puro, senza segnaposto |
+| [`fairness_indicators_lem.m`](../fairness_indicators_lem.m) | I sette **indicatori di equità** di Dynge & Cali (MinMax, QoS, EI) su una ripartizione — §18 |
+| [`fairness_index_bm.m`](../fairness_index_bm.m) | **Fairness Index** di Casalicchio et al.: distanza dalla distribuzione per contributo — §18 |
+| [`gini_index.m`](../gini_index.m) | Indice di **Gini**, condiviso da `weighted_solidarity_cer` (eq. 2.8) e dall'Equality Index (`EI = 1 − Gini`) |
+| [`jain_index.m`](../jain_index.m) | Indice di **Jain**, nucleo del Quality of Service (eq. 12 e 18) |
+| [`gini_heterogeneity.m`](../gini_heterogeneity.m) | Gini di **eterogeneità** della composizione (Casalicchio eq. 10) — *non* è un Gini di reddito |
+| [`coalition_excess.m`](../coalition_excess.m) | **Eccesso di coalizione** (Volpato eq. 23): quali sottogruppi guadagnerebbero di più uscendo dalla CER — §18.6 |
+| [`plot_fairness_indicators.m`](../plot_fairness_indicators.m) | Mappa di calore metodi × indicatori, normalizzata per colonna |
+| [`MAIN.m`](../MAIN.m) | Sezioni `3a` (costo da rete senza CER, baseline), `3b` (Shapley), `3c` (Nucleolo), `3d` (Nash), `3e` (VLC), `3f` (Equal Split), `3g` (Proportional to Consumption), `3h` (Remuneration Model 1), `3i` (Cascading Tree), `3j` (Weighted Solidarity), `3k` (Pearson Key), `3l` (Pearson-Sharing Rate), `3m` (Similarity-Utilization), `3n` (Marginal Contribution), `3o` (Stratified Expected Value), `3p` (Adaptive Sampling), `3q` (accuratezza delle approssimazioni), `3r` (Tri-level EP), `3s` (confronto), `3t` (**indici di equità**) |
 
 **Scelta di design fondamentale.** I metodi *non* ricalcolano l'energia condivisa
 ciascuno per conto suo: partono tutti dalla **stessa** `v(S)` di
-[`cer_coalition_values.m`](cer_coalition_values.m). Questo garantisce che siano
+[`cer_coalition_values.m`](../cer_coalition_values.m). Questo garantisce che siano
 **matematicamente confrontabili** (giocano lo stesso identico gioco) — esattamente
 l'impostazione con cui Fioriti li mette a confronto nelle Fig. 9–10.
 
@@ -107,7 +107,7 @@ vettore precalcolato. Il motivo è di scalabilità, non di modellazione:
 giocatori, mentre questi quattro metodi sono pensati proprio per comunità da decine o
 centinaia di membri. Il VLC ha il suo `coalition_value` locale (nato prima);
 i tre metodi di §16 passano dall'helper condiviso
-[`cer_shared_value.m`](cer_shared_value.m), che lavora sui profili **aggregati** e non su
+[`cer_shared_value.m`](../cer_shared_value.m), che lavora sui profili **aggregati** e non su
 una maschera di giocatori — indispensabile per la Stratified Expected Value, che valuta
 `v` anche su un utente *fittizio* che nessuna bitmask può rappresentare (§16.4).
 
@@ -145,7 +145,7 @@ del bilancio.
 
 ### 1.2 La funzione caratteristica `v(S)`
 
-Definita in [`cer_coalition_values.m`](cer_coalition_values.m):
+Definita in [`cer_coalition_values.m`](../cer_coalition_values.m):
 
 ```
 v(S) = Σ_t  min( Σ_{i∈S} gen_i(t),  Σ_{i∈S} load_i(t) ) · P_CER(t)
@@ -153,11 +153,11 @@ v(S) = Σ_t  min( Σ_{i∈S} gen_i(t),  Σ_{i∈S} load_i(t) ) · P_CER(t)
 
 dove `gen_i` è l'eccedenza dell'utente `i` e `load_i` il suo carico residuo, entrambi
 già al netto dell'autoconsumo dietro al contatore (vedi
-[`load_cer_data.m`](load_cer_data.m)). `P_CER` è l'incentivo €/kWh sull'energia condivisa:
+[`load_cer_data.m`](../load_cer_data.m)). `P_CER` è l'incentivo €/kWh sull'energia condivisa:
 può essere uno scalare costante oppure un vettore `[H x 1]`, cioè la tariffa incentivante
 premio oraria `TIP_h` (eq. 3.1) calcolata da
-[`compute_cer_incentive.m`](compute_cer_incentive.m) sul prezzo zonale orario letto da
-[`load_zonal_price.m`](load_zonal_price.m). In [`MAIN.m`](MAIN.m) è quest'ultima a essere
+[`compute_cer_incentive.m`](../compute_cer_incentive.m) sul prezzo zonale orario letto da
+[`load_zonal_price.m`](../load_zonal_price.m). In [`MAIN.m`](../MAIN.m) è quest'ultima a essere
 usata (`P_CER_h`); i quattro metodi (`cer_coalition_values`, `shapley_cer`,
 `nucleolus_cer`, `nash_bargaining_cer`, `variance_least_core_cer`) accettano entrambe le
 forme senza distinzioni di codice.
@@ -174,7 +174,7 @@ peak power, configurazioni NA/NC/ANC/CO). Noi **non** importiamo quel framework:
 prendiamo solo la *regola di allocazione* (Shapley, Nucleolo) e la applichiamo alla
 nostra `v` semplice. Questo è coerente con la scelta fatta in precedenza
 (distribuire **solo l'incentivo sull'energia condivisa**) e mantiene i risultati
-allineati a `rev_shared` già calcolato in [`MAIN.m`](MAIN.m).
+allineati a `rev_shared` già calcolato in [`MAIN.m`](../MAIN.m).
 
 **Proprietà utili della nostra `v`:**
 - `v(∅) = 0` e `v({i}) = 0` per ogni singolo giocatore (complementarità, vedi sopra);
@@ -183,7 +183,7 @@ allineati a `rev_shared` già calcolato in [`MAIN.m`](MAIN.m).
 - il valore della grande coalizione `v(N) = Σ_t min(gen_tot, load_tot)·P_CER(t)`
   coincide *per costruzione* con il ricavo annuo da energia condivisa, e **non è
   cambiato** passando al modello per-prosumer: la torta da dividere è la stessa, cambia
-  solo come la si divide. In [`MAIN.m`](MAIN.m) c'è un `assert` che lo verifica.
+  solo come la si divide. In [`MAIN.m`](../MAIN.m) c'è un `assert` che lo verifica.
 
 ### 1.3 La codifica a bitmask (ponte matematica ↔ codice)
 
@@ -203,7 +203,7 @@ La **matrice di incidenza** `A_inc` (dimensione `2^n × n`) ha
 appartenenza, usata per scrivere i vincoli del Nucleolo come prodotti matrice-vettore.
 
 **Ottimizzazione di calcolo.** Poiché la presenza del PV agisce da semplice
-interruttore on/off, in [`cer_coalition_values.m`](cer_coalition_values.m) si calcola
+interruttore on/off, in [`cer_coalition_values.m`](../cer_coalition_values.m) si calcola
 `v` solo sui `2^{n-1}` sottoinsiemi di *consumatori* (`vCons`), e poi si propaga:
 `v(mask) = vCons(mask senza il bit del PV)` se il PV c'è, `0` altrimenti.
 
@@ -211,7 +211,7 @@ interruttore on/off, in [`cer_coalition_values.m`](cer_coalition_values.m) si ca
 
 ## 2. Shapley value
 
-File: [`shapley_cer.m`](shapley_cer.m).
+File: [`shapley_cer.m`](../shapley_cer.m).
 
 ### 2.1 La formula
 
@@ -250,7 +250,7 @@ Questi assiomi sono verificati nel test di validazione (vedi §4).
 
 ### 2.4 Mappatura formula → codice
 
-In [`shapley_cer.m`](shapley_cer.m#L52):
+In [`shapley_cer.m`](../shapley_cer.m#L52):
 
 ```matlab
 w(s+1) = factorial(s) * factorial(n - s - 1) / factorial(n);   % il peso
@@ -280,7 +280,7 @@ vantaggio diretto della piccola taglia del nostro caso.
 
 ## 3. Nucleolo
 
-File: [`nucleolus_cer.m`](nucleolus_cer.m).
+File: [`nucleolus_cer.m`](../nucleolus_cer.m).
 
 ### 3.1 Il concetto: surplus ed equità "lessicografica"
 
@@ -339,14 +339,14 @@ M = \begin{bmatrix} \mathbf{1}^\top \\ \text{incidenze coalizioni congelate} \en
 $$
 
 Questo è il criterio di Kohlberg/Maschler usato in
-[`nucleolus_cer.m`](nucleolus_cer.m#L88): a ogni iterazione si aggiungono a `M` solo
+[`nucleolus_cer.m`](../nucleolus_cer.m#L88): a ogni iterazione si aggiungono a `M` solo
 le coalizioni vincolanti che **aumentano il rango** (le altre sono linearmente
 implicate e si scartano); ci si ferma appena `rank(M) = n`. A quel punto il sistema
 lineare ha soluzione unica = il Nucleolo.
 
 ### 3.4 Mappatura → codice
 
-In [`nucleolus_cer.m`](nucleolus_cer.m#L70), variabili LP `[x(1..n); θ]`:
+In [`nucleolus_cer.m`](../nucleolus_cer.m#L70), variabili LP `[x(1..n); θ]`:
 
 ```matlab
 f     = [zeros(n,1); -1];                       % max θ  ≡  min −θ
@@ -453,7 +453,7 @@ sarebbero le più scontente.
 11. **Tre approssimazioni dello Shapley, non tre nuove regole** (§16) → sono gli unici
     metodi del progetto che non propongono un criterio di equità alternativo, ma
     ricalcolano *lo stesso numero* di §2 a costo polinomiale, per comunità dove le `2^n`
-    coalizioni non si possono enumerare (il bloccante di [README §13.1](README.md)).
+    coalizioni non si possono enumerare (il bloccante di [README §13.1](MANUALE.md)).
     Vanno giudicati sull'**errore**, non sull'equità, e con `n = 6` abbiamo lo Shapley
     esatto come ground truth per misurarlo. Il risultato è di per sé un contributo: la
     graduatoria del paper **si rovescia** (§16.7), perché la Stratified Expected Value
@@ -497,7 +497,7 @@ coalizione più scontenta (eq. 12–13):
 stabile**. `θ_LC = 0` ⇒ siamo sul bordo del Core.
 
 > **Nota importante:** questo LP è *esattamente* la **prima iterazione** di
-> [`nucleolus_cer.m`](nucleolus_cer.m). Per questo `VLC.thetaLC` e `Nu.thetaMin` devono
+> [`nucleolus_cer.m`](../nucleolus_cer.m). Per questo `VLC.thetaLC` e `Nu.thetaMin` devono
 > coincidere — ed è il controllo incrociato usato come `assert` in `MAIN.m` §3e.
 > (Differenza minore: il VLC impone anche `x ≥ 0`, come da eq. 9 del paper; nel gioco CER
 > è non vincolante finché `θ_LC ≥ 0`, perché `v({i}) = 0` implica già `x_i ≥ θ_LC`.)
@@ -561,7 +561,7 @@ nelle altre `s_t = 0` per costruzione) e tutte le matrici dei vincoli sono `spar
 
 ### 7.6 Mappatura → codice
 
-| Formula | Codice in [`variance_least_core_cer.m`](variance_least_core_cer.m) |
+| Formula | Codice in [`variance_least_core_cer.m`](../variance_least_core_cer.m) |
 |---|---|
 | `v(K)` on-demand | funzione locale `coalition_value` |
 | Master eq. (16) | blocco `FASE 1`, `linprog` con variabili `[x; θ]` |
@@ -590,7 +590,7 @@ numerico dei solver.
 
 ## 8. Equal Split
 
-File: [`equal_split_cer.m`](equal_split_cer.m).
+File: [`equal_split_cer.m`](../equal_split_cer.m).
 
 ### 8.1 Il concetto
 
@@ -628,7 +628,7 @@ phi    = repmat(vGrand / n, n, 1);
 ```
 
 **Nota implementativa:** a differenza di Shapley/Nucleolo, `equal_split_cer.m` non
-passa da [`cer_coalition_values.m`](cer_coalition_values.m) (che costruisce `2^n`
+passa da [`cer_coalition_values.m`](../cer_coalition_values.m) (che costruisce `2^n`
 valori): calcola `v(N)` **direttamente** con la stessa formula, perché non serve
 nessun'altra coalizione. Stessa scelta per il Proportional to Consumption (§9) — è
 ciò che rende questi due metodi utilizzabili anche su comunità grandi, come il VLC ma
@@ -638,7 +638,7 @@ senza bisogno della row-generation.
 
 ## 9. Proportional to Consumption
 
-File: [`proportional_consumption_cer.m`](proportional_consumption_cer.m).
+File: [`proportional_consumption_cer.m`](../proportional_consumption_cer.m).
 
 ### 9.1 Il concetto
 
@@ -712,7 +712,7 @@ piuttosto che dividere per zero.
 
 ## 10. Remuneration Model 1
 
-File: [`remuneration_model1_cer.m`](remuneration_model1_cer.m).
+File: [`remuneration_model1_cer.m`](../remuneration_model1_cer.m).
 
 Riferimento: R. Candela, M. L. Di Silvestre, P. Gallo, E. Riva Sanseverino, G. Sciumè,
 G. Zizzo, *A Remuneration Model of Energy Community Members in Italy*, IEEE Workshop on
@@ -871,7 +871,7 @@ confermate con dati reali prima di portare in tesi i numeri di questo metodo.
 
 ## 11. Cascading Tree
 
-File: [`cascading_tree_cer.m`](cascading_tree_cer.m).
+File: [`cascading_tree_cer.m`](../cascading_tree_cer.m).
 
 Riferimento: R. Trevisan, E. Ghiani, F. Pilo, *Economic Benefits Redistribution
 Methodology for Renewable Energy Communities*, 2022 (eq. 1-9, Fig. 1).
@@ -951,7 +951,7 @@ generazione sia carico), la pool `q9` si assorbe in `q8` invece di dividere per 
 
 ## 12. Weighted Solidarity
 
-File: [`weighted_solidarity_cer.m`](weighted_solidarity_cer.m).
+File: [`weighted_solidarity_cer.m`](../weighted_solidarity_cer.m).
 
 Riferimento: E. Marrasso, C. Martone, I. Perugini, C. Roselli, *Towards a fair revenue
 distribution of a Renewable Energy Community through a proportional energy consumption
@@ -987,7 +987,7 @@ invece che su base annua.
 Il progetto non ha dati di bolletta reali (l'ISEE usato nel paper, o anche solo il
 `Tcost` di `MAIN.m` §4, richiederebbero dati esterni o un ordine di calcolo diverso).
 `weighted_solidarity_cer.m` deriva `Cu_i` **internamente**, chiamando
-[`profilo_prezzi_pun_2025.m`](profilo_prezzi_pun_2025.m) (la stessa tariffa PUN usata
+[`profilo_prezzi_pun_2025.m`](../profilo_prezzi_pun_2025.m) (la stessa tariffa PUN usata
 in `MAIN.m` §4) sullo **stesso** `loadUsers` ricevuto in ingresso — funzione pura,
 nessun accesso nascosto a variabili di `MAIN.m`:
 
@@ -1121,7 +1121,7 @@ dall'ordine di grandezza dei kWh orari, quindi dalla taglia della comunità.
 
 ## 13. Pearson Key (chiave dinamica M3)
 
-File: [`pearson_key_cer.m`](pearson_key_cer.m).
+File: [`pearson_key_cer.m`](../pearson_key_cer.m).
 
 Riferimento: F. Gianaroli, M. Ricci, P. Sdringola, M. A. Ancona, L. Branchini, F. Melino,
 *Development of dynamic sharing keys: Algorithms supporting management of renewable energy
@@ -1195,7 +1195,7 @@ r(t,i) = p_hourly(t,i) / Σ_j p_hourly(t,j)          (eq. 4)   ⇒  Σ_i r(t,i) 
 ```
 
 > **Attenzione:** la normalizzazione **non** viene fatta dentro
-> [`pearson_hourly_key.m`](pearson_hourly_key.m), che restituisce il peso *grezzo*. Il
+> [`pearson_hourly_key.m`](../pearson_hourly_key.m), che restituisce il peso *grezzo*. Il
 > motivo è M5 (§14): lì Pearson e sharing rate vanno combinati **prima** di normalizzare,
 > e normalizzarli separatamente darebbe un risultato diverso. `normalize_key_rows.m`
 > serve quindi solo a *restituire* `r` per ispezione (campo `.keys`): la ripartizione vera
@@ -1208,7 +1208,7 @@ in `[-1,1]`, prima della rimappatura.
 
 ### 13.4 L'algoritmo iterativo con cap al consumo (Fig. 2 del paper)
 
-File: [`allocate_shared_energy.m`](allocate_shared_energy.m) — **condiviso** da M3 e M5:
+File: [`allocate_shared_energy.m`](../allocate_shared_energy.m) — **condiviso** da M3 e M5:
 cambia solo la matrice dei pesi in ingresso, non l'algoritmo.
 
 Per ogni ora `t`:
@@ -1249,7 +1249,7 @@ L'algoritmo garantisce, ora per ora,
 Σ_i SH(t,i) = min( E_inj(t), Σ_i load_i(t) )
 ```
 
-che è **esattamente** l'energia condivisa di comunità calcolata in [`MAIN.m`](MAIN.m) §2.
+che è **esattamente** l'energia condivisa di comunità calcolata in [`MAIN.m`](../MAIN.m) §2.
 Quindi
 
 ```
@@ -1257,20 +1257,20 @@ Quindi
 ```
 
 lo stesso `v(N)` di tutti gli altri metodi: le quote sono direttamente confrontabili in
-`Tcmp` (§3r). L'`assert` di [`report_allocation.m`](report_allocation.m) lo verifica a
+`Tcmp` (§3r). L'`assert` di [`report_allocation.m`](../report_allocation.m) lo verifica a
 ogni esecuzione, e `MAIN.m` §3k-§3l aggiunge il controllo **in energia**
 (`Σ_i SH_i = shared_annual`), che è più stringente perché non passa dalla valorizzazione.
 Le due verifiche interne all'helper (`SH ≤ load` e somma oraria) sono `assert` in
-[`allocate_shared_energy.m`](allocate_shared_energy.m).
+[`allocate_shared_energy.m`](../allocate_shared_energy.m).
 
 ### 13.6 Mappatura formula → codice
 
 | Formula | Codice |
 |---|---|
-| `p(i,d)`, `p_remap`, espansione oraria | [`pearson_hourly_key.m`](pearson_hourly_key.m) (vettorizzata su `[24 × nGiorni × n]`) |
-| `r(t,i)` (eq. 4) | [`normalize_key_rows.m`](normalize_key_rows.m) — solo per l'output `.keys` |
-| Algoritmo di Fig. 2 | [`allocate_shared_energy.m`](allocate_shared_energy.m) |
-| `φ_i = Σ_t SH(t,i)·P_CER(t)` | `phi = SH.' * P_CER;` in [`pearson_key_cer.m`](pearson_key_cer.m) |
+| `p(i,d)`, `p_remap`, espansione oraria | [`pearson_hourly_key.m`](../pearson_hourly_key.m) (vettorizzata su `[24 × nGiorni × n]`) |
+| `r(t,i)` (eq. 4) | [`normalize_key_rows.m`](../normalize_key_rows.m) — solo per l'output `.keys` |
+| Algoritmo di Fig. 2 | [`allocate_shared_energy.m`](../allocate_shared_energy.m) |
+| `φ_i = Σ_t SH(t,i)·P_CER(t)` | `phi = SH.' * P_CER;` in [`pearson_key_cer.m`](../pearson_key_cer.m) |
 
 Il calcolo di Pearson è vettorizzato riorganizzando le serie in `[24 × nGiorni × n]` (lo
 stesso `reshape` 24×365 usato in `MAIN.m` §2) e non richiede la Statistics Toolbox:
@@ -1341,13 +1341,13 @@ verificate per Shapley e Nucleolo (§2.3, §3), è una regola operativa.
 
 ## 14. Pearson-Sharing Rate (chiave dinamica M5)
 
-File: [`pearson_sharing_key_cer.m`](pearson_sharing_key_cer.m).
+File: [`pearson_sharing_key_cer.m`](../pearson_sharing_key_cer.m).
 
 Riferimento: stesso paper della §13 — metodo **M5**, eq. 7 (che combina M3 ed M4).
 
 ### 14.1 La componente M4: lo "sharing rate" (eq. 5)
 
-File: [`sharing_rate_key.m`](sharing_rate_key.m).
+File: [`sharing_rate_key.m`](../sharing_rate_key.m).
 
 Mentre Pearson guarda alla **forma** del profilo sulla giornata, lo sharing rate guarda
 al **livello** nella singola ora: premia chi consuma fino a concorrenza dell'energia
@@ -1406,7 +1406,7 @@ testo e l'esempio numerico. La lettura letterale dell'equazione resta disponibil
 (`"eq5"`) per poterle confrontare, ma **non è quella con cui il paper ha prodotto i suoi
 risultati**: sull'esempio a tre utenti darebbe `[0.66 0.24 0.42]` invece di
 `[0.48 0.16 0.68]`. La scelta è documentata nell'header di
-[`sharing_rate_key.m`](sharing_rate_key.m) ed è dichiarata a schermo dal report di
+[`sharing_rate_key.m`](../sharing_rate_key.m) ed è dichiarata a schermo dal report di
 `MAIN.m` §3l.
 
 **Casi limite.** `E_inj(t) ≤ 0`: il rapporto non è definito e comunque non c'è energia da
@@ -1560,7 +1560,7 @@ invece del 78% citato nel testo.
 Verifiche aggiuntive eseguite sull'implementazione, oltre a questo esempio:
 
 - efficienza oraria `Σ_i SH(t,i) = min(E_inj, Σ load)` e cap `SH ≤ load` su tutte le ore
-  (sono `assert` permanenti in [`allocate_shared_energy.m`](allocate_shared_energy.m));
+  (sono `assert` permanenti in [`allocate_shared_energy.m`](../allocate_shared_energy.m));
 - Pearson `+1` per un profilo perfettamente sincrono, `−1` per uno in antifase, `0` a
   varianza nulla, e rimappatura corrispondente in `{1, 0, 0.5}`;
 - `SR = 1` in `ratio = 1` (continuità tra i due rami) e `SR = 0.5` in `ratio = 1.5`
@@ -1575,7 +1575,7 @@ Verifiche aggiuntive eseguite sull'implementazione, oltre a questo esempio:
 
 ## 15. Similarity-Utilization
 
-File: [`similarity_utilization_cer.m`](similarity_utilization_cer.m).
+File: [`similarity_utilization_cer.m`](../similarity_utilization_cer.m).
 
 Riferimento: M. Bilardo, *A fair dynamic incentive allocation method for virtual energy
 sharing in renewable energy communities that rewards members' virtuosity and engagement*,
@@ -1643,7 +1643,7 @@ w(m,d) = f_all(m,d) / Σ_m f_all(m,d)               chiave normalizzata del gior
 ```
 
 `shared(t) = min(Σ export, Σ import)` è l'eq. 3 del paper, **identica** al nostro `shared`
-di [`MAIN.m`](MAIN.m) §2: il montepremi è quindi lo stesso `v(N)` di tutti gli altri
+di [`MAIN.m`](../MAIN.m) §2: il montepremi è quindi lo stesso `v(N)` di tutti gli altri
 metodi. Poiché `Σ_m w(m,d) = 1` ogni giorno, l'efficienza `Σ_m φ_m = v(N)` vale per
 costruzione.
 
@@ -1757,10 +1757,10 @@ dominante — è lo stesso avvertimento della nota di §14.6, e vale anche qui.
 
 ## 16. Le tre approssimazioni dello Shapley (Cremers et al. 2023)
 
-File: [`marginal_contribution_cer.m`](marginal_contribution_cer.m),
-[`stratified_expected_value_cer.m`](stratified_expected_value_cer.m),
-[`adaptive_sampling_shapley_cer.m`](adaptive_sampling_shapley_cer.m), con l'helper
-condiviso [`cer_shared_value.m`](cer_shared_value.m).
+File: [`marginal_contribution_cer.m`](../marginal_contribution_cer.m),
+[`stratified_expected_value_cer.m`](../stratified_expected_value_cer.m),
+[`adaptive_sampling_shapley_cer.m`](../adaptive_sampling_shapley_cer.m), con l'helper
+condiviso [`cer_shared_value.m`](../cer_shared_value.m).
 
 Riferimento: S. Cremers, V. Robu, P. Zhang, M. Andoni, S. Norbu, D. Flynn, *Efficient
 methods for approximating the Shapley value for asset sharing in energy communities*,
@@ -1782,7 +1782,7 @@ sbagliano**, non quanto sono equi.
 Il problema che risolvono è di scala. Lo Shapley esatto costa `O(2^n)`: con i nostri
 `n = 6` sono 64 coalizioni e il calcolo è istantaneo, ma il paper lavora su comunità da
 **200 prosumer**, dove `2^200` non esiste su carta. È la stessa barriera documentata in
-[README §13.1](README.md) come **bloccante** per lo scaling del progetto a ~100 utenti —
+[README §13.1](MANUALE.md) come **bloccante** per lo scaling del progetto a ~100 utenti —
 e questi tre metodi sono, insieme al VLC, la risposta della letteratura a quel problema.
 
 Con `n = 6` il loro valore per il progetto non è quindi la ripartizione che producono, ma
@@ -1825,7 +1825,7 @@ tre metodi si distinguono esclusivamente per come lo aggirano:
 
 ### 16.3 Marginal Contribution (eq. 9-10)
 
-File: [`marginal_contribution_cer.m`](marginal_contribution_cer.m).
+File: [`marginal_contribution_cer.m`](../marginal_contribution_cer.m).
 
 Lo strato `n-1` contiene **una sola** coalizione, `N\{i}`: lì `μ` non è una media di
 niente, è un valore esatto ottenibile con una valutazione di `v`. Il metodo tiene solo
@@ -1866,7 +1866,7 @@ tutto superfluo.
 
 ### 16.4 Stratified Expected Value (eq. 11-13)
 
-File: [`stratified_expected_value_cer.m`](stratified_expected_value_cer.m). È il metodo
+File: [`stratified_expected_value_cer.m`](../stratified_expected_value_cer.m). È il metodo
 **nuovo** proposto dal paper, e quello con più conseguenze per noi.
 
 L'idea: invece di enumerare le `C(n-1, j)` coalizioni dello strato `j`, se ne costruisce
@@ -1913,7 +1913,7 @@ medio è costruito bene e ogni scostamento residuo è di modello, non di codice.
 
 ### 16.5 Adaptive Sampling Shapley (eq. C.1-C.7)
 
-File: [`adaptive_sampling_shapley_cer.m`](adaptive_sampling_shapley_cer.m). Non è del
+File: [`adaptive_sampling_shapley_cer.m`](../adaptive_sampling_shapley_cer.m). Non è del
 paper — è di O'Brien et al. (2015) — ma Cremers et al. lo implementano come riferimento
 *stato dell'arte* con cui confrontarsi, e qui serve allo stesso scopo.
 
@@ -2079,7 +2079,7 @@ fortuito e **non va generalizzato**: degenera appena nessun consumatore è pivot
 ### 16.9 Verifiche disponibili
 
 - **`opts.validateStrata = true`** (solo `n ≤ 12`) in
-  [`stratified_expected_value_cer.m`](stratified_expected_value_cer.m): enumera tutte le
+  [`stratified_expected_value_cer.m`](../stratified_expected_value_cer.m): enumera tutte le
   coalizioni e calcola `μ(i,j)` **vero** (eq. 8), cioè esattamente la grandezza che l'eq.
   12 approssima. Verifica poi che agli strati `0` e `n-1` — dove esiste una sola coalizione
   e l'approssimazione non ha spazio per sbagliare — i due valori **coincidano**, e solleva
@@ -2105,7 +2105,7 @@ fortuito e **non va generalizzato**: degenera appena nessun consumatore è pivot
 
 | Formula | Codice |
 |---|---|
-| `v` di una coalizione, `O(H)` | [`cer_shared_value.m`](cer_shared_value.m) |
+| `v` di una coalizione, `O(H)` | [`cer_shared_value.m`](../cer_shared_value.m) |
 | `MC_i = v(N) − v(N\{i})` (eq. 9) | ciclo su `i` in `marginal_contribution_cer.m`, per differenza sugli aggregati |
 | Normalizzazione (eq. 10, 13) | `normFactor = vGrand / sum(...)`, esposto in `.normFactor` |
 | Utente medio `p₋ᵢ` (eq. 11) | `genAvg = (genComm − genUsers(:,i)) / (n−1)` (e uguale per il carico) |
@@ -2123,14 +2123,14 @@ poche classi con profilo di domanda **identico** e sfruttando la distribuzione
 ipergeometrica multivariata. Da noi sarebbe inerte: i sei profili reali sono tutti diversi,
 quindi `K = n` e il metodo degenera nello Shapley esatto che già calcoliamo. Tornerebbe
 utile solo con molti utenti replicati per archetipo — che è però anche una delle vie
-d'uscita già elencate in [README §13.1](README.md), e andrebbero valutate insieme.
+d'uscita già elencate in [README §13.1](MANUALE.md), e andrebbero valutate insieme.
 
 ---
 
 ## 17. Tri-level EP: proprietà + proporzionale + povertà energetica (Campagna et al. 2024)
 
-File: [`tri_level_ep_cer.m`](tri_level_ep_cer.m), con l'helper
-[`lihc_index.m`](lihc_index.m). Riferimento: L. Campagna, G. Rancilio, L. Radaelli,
+File: [`tri_level_ep_cer.m`](../tri_level_ep_cer.m), con l'helper
+[`lihc_index.m`](../lihc_index.m). Riferimento: L. Campagna, G. Rancilio, L. Radaelli,
 M. Merlo, *"Renewable energy communities and mitigation of energy poverty: Instruments
 for policymakers and community managers"*, **Sustainable Energy, Grids and Networks 39
 (2024) 101471**, eq. 11-15, Fig. 7-8, tetto di §4.3.
@@ -2327,7 +2327,7 @@ La **2** merita una nota, perché sembra più debole di quanto sia. Il perimetro
 è la spesa energetica *totale*: con la sola elettricità nessuna famiglia supera `P50`, il
 livello EP si spegne e il tri-livello coincide col bi-livello. Il gas però non è
 inventato — sono i 15.000 kWh/anno del `house_type` HT06 già dichiarato in
-[`CER_LoadProfiles/config/simulation_config.yaml`](CER_LoadProfiles/config/simulation_config.yaml),
+[`CER_LoadProfiles/config/simulation_config.yaml`](../CER_LoadProfiles/config/simulation_config.yaml),
 e per confronto i nuclei di Teglio consumavano 1.481 m³ ≈ 15.850 kWh. Vale anche la pena
 notare che **il paper stesso non misurava il gas**: *"gas consumption is typical for
 mountain areas"*. Dichiararlo da statistica non è un peggioramento rispetto al paper — è
@@ -2365,7 +2365,7 @@ giudica** una ripartizione. È l'unica sezione che non descrive un modello: desc
 misure, tutte calcolate in `MAIN.m` §3t su tutti e sedici i metodi — su **tredici** sopra
 i 18 utenti, dove Shapley, Nucleolo e Nash Bargaining non vengono calcolati e l'**eccesso
 di coalizione** (§18.6), che enumera anch'esso `2^n` sottogruppi, resta a `NaN`
-([README §14.1](README.md)).
+([README §14.1](MANUALE.md)).
 
 Fonti:
 
@@ -2394,7 +2394,7 @@ L'Equal Split è primo sulla prima domanda (`EI = 1.00`, `Gini = 0.00`) e ultimo
 (eccesso `+606 €`, nove sottogruppi vorrebbero uscire). Il Nucleolo fa l'opposto:
 `EI = 0.45`, il peggiore del lotto, ma nessuna coalizione scontenta. **Guardare una colonna
 sola porta a conclusioni sbagliate**, ed è il motivo per cui la mappa di calore di
-[`plot_fairness_indicators.m`](plot_fairness_indicators.m) ha tre pannelli separati invece
+[`plot_fairness_indicators.m`](../plot_fairness_indicators.m) ha tre pannelli separati invece
 di una scala unica.
 
 ### 18.1 Il problema: due mercati diversi
@@ -2433,7 +2433,7 @@ SH = allocate_shared_energy(loadForShare, genPVSurplus, repmat(phi.', H, 1));
 Pesi **costanti nel tempo** pari a `φᵢ`: chi prende il 30% del montepremi si vede
 attribuire il 30% dell'energia condivisa, ora per ora, con il cap fisico
 `SH(t,i) ≤ loadForShare(t,i)` e la garanzia `Σᵢ SH(t,i) = shared(t)` che
-[`allocate_shared_energy.m`](allocate_shared_energy.m) già fornisce (§13.4). Nessuna
+[`allocate_shared_energy.m`](../allocate_shared_energy.m) già fornisce (§13.4). Nessuna
 matematica nuova.
 
 `MAIN.m` §3t riporta, per i due metodi che l'energia oraria ce l'hanno davvero, lo scarto
@@ -2615,8 +2615,8 @@ coalizione più scontenta (`household_1` da sola) ci guadagna 90 € a restare.
 #### Attenzione al segno: opposto a quello del Nucleolo
 
 Qui si usa la convenzione di **[V]**: eccesso **positivo** = la coalizione vuole uscire.
-[`nucleolus_cer.m`](nucleolus_cer.m) e
-[`variance_least_core_cer.m`](variance_least_core_cer.m) riportano invece il **surplus**
+[`nucleolus_cer.m`](../nucleolus_cer.m) e
+[`variance_least_core_cer.m`](../variance_least_core_cer.m) riportano invece il **surplus**
 della coalizione più scontenta (§3.1, §7.2):
 
 ```
@@ -2645,7 +2645,7 @@ coalizione peggiore dell'Equal Split è proprio `{office, small_industry, retail
 
 Enumera le `2ⁿ` coalizioni, quindi si ferma verso i 20 membri (`opts.maxPlayers`). **Non
 aggiunge un limite nuovo**: Shapley, Nucleolo e Variance Least Core hanno già lo stesso
-vincolo — è il bloccante di [README §14.1](README.md). Con `n ≤ 20` il costo è
+vincolo — è il bloccante di [README §14.1](MANUALE.md). Con `n ≤ 20` il costo è
 trascurabile, e `opts.v`/`opts.A_inc` permettono di riusare una `v(S)` già calcolata.
 
 ### 18.7 Gini di eterogeneità (eq. 10 di [C])
@@ -2709,7 +2709,7 @@ energetico, non un indicatore. Da tenere presente se in futuro si aggiunge il DS
 stessa leva servirebbe a entrambi i paper.
 
 > Attenzione a non confondersi: il nostro
-> [`nash_bargaining_cer.m`](nash_bargaining_cer.m) (§1) è una regola di **ripartizione** in
+> [`nash_bargaining_cer.m`](../nash_bargaining_cer.m) (§1) è una regola di **ripartizione** in
 > forma chiusa, non l'ottimizzazione NB dell'esercizio dell'eq. 19 di Volpato.
 
 ### 18.9 Leggere i numeri: quattro degenerazioni strutturali
@@ -2769,14 +2769,14 @@ scambiate per un errore di calcolo.
 | Formula | Codice |
 |---|---|
 | eq. 11, 16, 17 (MinMax) | `fairness_indicators_lem.m`, `local_minmax` + `local_share_sold` |
-| eq. 12, 18 (QoS) | idem, ciclo sui dodici mesi + [`jain_index.m`](jain_index.m) |
+| eq. 12, 18 (QoS) | idem, ciclo sui dodici mesi + [`jain_index.m`](../jain_index.m) |
 | eq. 15, 19 (EI) | idem, `1 - gini_index(...)`, pesi `ρ`/`μ` |
 | `i_LM` implicita da `φ` | `allocate_shared_energy(loadUsers, genAgg, repmat(phi.', H, 1))` |
-| eq. 12-13 ([C], contributo) | `MC.mcRaw` di [`marginal_contribution_cer.m`](marginal_contribution_cer.m) |
+| eq. 12-13 ([C], contributo) | `MC.mcRaw` di [`marginal_contribution_cer.m`](../marginal_contribution_cer.m) |
 | eq. 14 ([C], FI) | `fairness_index_bm.m`, due branche + `local_worst_distribution` |
-| eq. 10 ([C], eterogeneità) | [`gini_heterogeneity.m`](gini_heterogeneity.m) |
-| eq. 23 ([V], eccesso) | [`coalition_excess.m`](coalition_excess.m), su `v` e `A_inc` di [`cer_coalition_values.m`](cer_coalition_values.m) |
-| Orchestrazione, tabella, grafico | `MAIN.m` §3t + [`plot_fairness_indicators.m`](plot_fairness_indicators.m) |
+| eq. 10 ([C], eterogeneità) | [`gini_heterogeneity.m`](../gini_heterogeneity.m) |
+| eq. 23 ([V], eccesso) | [`coalition_excess.m`](../coalition_excess.m), su `v` e `A_inc` di [`cer_coalition_values.m`](../cer_coalition_values.m) |
+| Orchestrazione, tabella, grafico | `MAIN.m` §3t + [`plot_fairness_indicators.m`](../plot_fairness_indicators.m) |
 
 ---
 

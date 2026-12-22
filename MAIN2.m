@@ -1,5 +1,6 @@
 clear; clc;
 close all;
+imposta_percorsi;   % funzioni/ e test/
 
 %% ========================================================================
 %  MAIN2.m  -  Variante di MAIN.m con il set ridotto di metodi e indicatori

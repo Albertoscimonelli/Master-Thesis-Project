@@ -31,6 +31,9 @@ superati (README §7.14).
 
 La pipeline è deterministica: senza modifiche le tabelle escono identiche al byte.
 
+Per usare questi strumenti in una sessione MATLAB nuova eseguire prima `imposta_percorsi` dalla
+cartella principale.
+
 **Attenzione:** `run('script.m')` cambia la cartella corrente, e i percorsi relativi finiscono
 altrove. Usare `addpath` e chiamare le funzioni.
 

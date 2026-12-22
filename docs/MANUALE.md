@@ -231,6 +231,11 @@ dimensionamento, non fa parte del flusso principale.
 
 ## 4. Struttura del repository
 
+Dal 22 dicembre 2026 `MAIN.m` e `MAIN2.m` restano nella cartella principale e le funzioni
+stanno in `funzioni/<gruppo>/`, i test in `test/`. I due `MAIN` impostano il path da soli;
+per usare a mano una funzione o un test eseguire prima `imposta_percorsi`. Nella tabella i
+file `.m` sono indicati col solo nome (gruppi in [README](../README.md#cartelle)).
+
 Mappa sintetica — per il dettaglio completo (ogni file, ogni funzione, ogni tabella) vedi
 [STRUTTURA_PROGETTO2.txt](STRUTTURA_PROGETTO2.txt) §1 e §5.
 

@@ -68,6 +68,9 @@ DOVE SONO I RISULTATI
 
 ================================================================================
  1. STRUTTURA DELLE CARTELLE
+ NOTA (22/12/2026): solo MAIN.m, MAIN2.m e imposta_percorsi.m stanno nella
+ cartella principale. Le altre funzioni sono in funzioni/<gruppo>/ e i test in
+ test/ (gruppi in README.md). Qui sotto i file .m sono indicati col solo nome.
 ================================================================================
 
 Solo cio' che serve a MAIN2.m o ai suoi dati di ingresso.

@@ -14,12 +14,13 @@ aggregato e valorizzazione) e Layer 2 (allocazione fra i membri). Rispondi in it
 ## Dove cercare
 | Cerco | Vado in |
 |---|---|
+| Funzioni | `funzioni/<gruppo>/` (dati, layer1_valorizzazione, layer2_allocazione, indicatori, confronto_comunita, grafici, salvataggio, solo_main1, dimensionamento_pv); test in `test/`; path con `imposta_percorsi` |
 | Flusso completo dell'analisi | `MAIN2.m` (indice delle sezioni nell'intestazione) |
 | Cosa fa un file | `docs/STRUTTURA_PROGETTO2.txt` §5, oppure la prima riga del file |
 | Metodo, indicatore, «README §x» | `docs/MANUALE.md` (cerca il titolo del paragrafo con grep) |
 | Formule dei metodi | `docs/GUIDA_modelli_distribuzione.md` |
-| Bilancio e valorizzazione (Layer 1) | `load_cer_data.m`, `compute_cer_incentive.m`, `MAIN2.m` |
-| Schede e scenario | `CER_configuration/`, lette da `load_cer_input.m` |
+| Bilancio e valorizzazione (Layer 1) | `funzioni/dati/load_cer_data.m`, `funzioni/layer1_valorizzazione/`, `MAIN2.m` |
+| Schede e scenario | `CER_configuration/`, lette da `funzioni/dati/load_cer_input.m` |
 | Risultati validi | `outputs/repliche/unito/aggregato/`, `outputs/tesi_finale/` |
 
 ## Attenzione ai file grandi

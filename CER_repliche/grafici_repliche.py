@@ -368,7 +368,9 @@ def g11_prosumer(A, out):
     ax.set_yticks(y, [st.nome_metodo(m) for m in metodi])
     ax.set_xlabel("share of the incentive going to prosumers (%): median, 10–90%")
     ax.legend(title="penetration", loc="lower left", bbox_to_anchor=(0, 1.0), ncol=3, title_fontsize=7)
-    fig.suptitle("Who is rewarded: share to prosumers (households only; band 4 = 100% prosumers, omitted)",
+    con100 = (A["van"].Fascia == "4").any()     # la fascia 4 e' il 100% di prosumer
+    nota = "; band 4 = 100% prosumers, omitted" if con100 else ""
+    fig.suptitle(f"Who is rewarded: share to prosumers (households only{nota})",
                  fontsize=8, x=0.01, ha="left", y=1.06)
     st.salva(fig, out, "G11_prosumer_share")
     registra("G11_prosumer_share", "Share of the incentive going to prosumers",

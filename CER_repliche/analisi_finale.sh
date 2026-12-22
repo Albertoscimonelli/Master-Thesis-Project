@@ -4,13 +4,14 @@
 #   bash CER_repliche/analisi_finale.sh                       dal PC del run (o da qualunque PC,
 #                                                             se le tabelle sono gia' versionate)
 #   bash CER_repliche/analisi_finale.sh --radice /tmp/banco --attese 7 --out /tmp/banco/tesi   (prove)
+#   --comunita N   comunita' per replica (default 295; 219 senza il 100% di prosumer)
 #
 # Passi:
 #   1. lettura unita in MATLAB (unisci_repliche.sh), SOLO per le repliche che non l'hanno ancora:
 #      il 3 novembre e' stata fatta per tutte e 21, quindi di norma si salta
 #   2. salva_tabelle_analisi.py  copia in unito/rNN/tabelle/ (versionata) le tabelle di MAIN2 che
 #                                servono all'analisi; senza tables/ (altro PC) usa quelle gia' copiate
-#   3. controlla_unito.py        295 comunita', 10 metodi, stabilita' a tutte le taglie
+#   3. controlla_unito.py        --comunita comunita', 10 metodi, stabilita' a tutte le taglie
 #   4. aggrega_repliche.py       aggregato/: CSV, sintesi.md, robustezza (k/20, Clopper-Pearson,
 #                                meta', bootstrap), soglia, VAN, quote ai prosumer, sensibilita'
 #   5. grafici_repliche.py       figure G01-G13 -> <out>/figure
@@ -23,11 +24,13 @@ cd "$(dirname "$0")/.." || exit 1
 
 RADICE="outputs/repliche"
 ATTESE=21
+COMUNITA=295
 OUT="outputs/tesi_finale"
 while [ $# -gt 0 ]; do
     case "$1" in
         --radice) RADICE="$2"; shift ;;
         --attese) ATTESE="$2"; shift ;;
+        --comunita) COMUNITA="$2"; shift ;;
         --out) OUT="$2"; shift ;;
         --solo-python) ;;            # compatibilita': il passo MATLAB ora si salta da se'
         *) echo "argomento sconosciuto: $1"; exit 2 ;;
@@ -77,7 +80,7 @@ else
 fi
 
 passo 2 "copia delle tabelle per l'analisi (rNN/tabelle/)" $PY -I CER_repliche/salva_tabelle_analisi.py --radice "$RADICE"
-passo 3 "controlli della lettura unita" $PY -I CER_repliche/controlla_unito.py --radice "$RADICE"
+passo 3 "controlli della lettura unita" $PY -I CER_repliche/controlla_unito.py --radice "$RADICE" --comunita "$COMUNITA"
 passo 4 "aggregazione e robustezza" $PY -I CER_repliche/aggrega_repliche.py --blocco unito --radice "$RADICE" --attese "$ATTESE"
 passo 5 "figure sulle repliche (G01-G13)" $PY -I CER_repliche/grafici_repliche.py --radice "$RADICE" --out "$OUT/figure"
 passo 6a "tabelle di tutte le repliche insieme" $PY -I CER_repliche/unisci_per_figure.py --radice "$RADICE"
@@ -88,7 +91,8 @@ passo 7 "numeri per LaTeX, tabelle e pagina delle figure" $PY -I CER_repliche/te
     --attese "$ATTESE" --out "$OUT"
 RAPPORTO="outputs/report/RISULTATI_repliche_$(date +%F).html"
 [ "$RADICE" = "outputs/repliche" ] || RAPPORTO="$OUT/RISULTATI_repliche.html"
-passo 8 "rapporto commentato" $PY -I CER_repliche/rapporto_repliche.py --blocco "$RADICE/unito" --uscita "$RAPPORTO"
+passo 8 "rapporto commentato" $PY -I CER_repliche/rapporto_repliche.py --blocco "$RADICE/unito" --uscita "$RAPPORTO" \
+    --comunita "$COMUNITA"
 
 echo "" | tee -a "$LOG"
 echo "Analisi completa in $(( ($(date +%s) - INIZIO) / 60 )) min." | tee -a "$LOG"

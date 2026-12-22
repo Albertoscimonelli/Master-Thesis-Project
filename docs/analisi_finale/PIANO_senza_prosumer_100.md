@@ -1,6 +1,6 @@
 # Piano: analisi senza comunità al 100% di prosumer
 
-22 dicembre 2026. Stato: proposto, in attesa di approvazione.
+22 dicembre 2026. Stato: approvato il 22 dicembre 2026, correggendo anche le fasce delle tabelle della presentazione.
 
 Si tolgono le 76 comunità con il 100% di prosumer e si rifà tutta l’analisi sulle 219 rimaste, in tutte le repliche. Si aggiungono le 11 tabelle della presentazione e, alla fine, una dashboard con i risultati e le differenze. Le simulazioni non vanno ripetute: serve circa un’ora di MATLAB sul tuo PC. Il lavoro sta nel branch `claude/project-thread-u3kbxw`, con un commit per ogni passo.
 

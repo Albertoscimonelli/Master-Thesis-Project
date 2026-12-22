@@ -36,11 +36,12 @@ Uscite:
   outputs/tesi_finale/tabelle/{incentive_ownership, incentive_within_groups, allocation_distance,
                                stability_by_group, mixed_communities}.tex e .csv
 
-Controlli di integrita' (si ferma con codice 1): 20 repliche, 5900 comunita', 10 metodi in ogni
+Controlli di integrita' (si ferma con codice 1): 20 repliche, 20 x --comunita comunita' (295, cioe'
+5900; 219 senza il 100% di prosumer, e allora le righe della fascia 4 non ci sono), 10 metodi in ogni
 comunita', IS della Similarity-Utilization = 1, fattore di annualita' unico, nessuna macro con lo
 stesso nome di una di numeri_tesi.tex.
 
-Uso:  python -I CER_repliche/analisi_aggiuntive.py [--radice outputs/repliche] [--out outputs/tesi_finale]
+Uso:  python -I CER_repliche/analisi_aggiuntive.py [--radice outputs/repliche] [--out outputs/tesi_finale] [--comunita 295]
 """
 from __future__ import annotations
 
@@ -116,10 +117,10 @@ def carica(cart: Path) -> dict:
     return D
 
 
-def integrita(D):
+def integrita(D, comunita=295):
     com, T = D["com"], D["T"]
     controlla(com.Replica.nunique() == 20, f"repliche attese 20, trovate {com.Replica.nunique()}")
-    controlla(len(com) == 5900, f"comunita' attese 5900, trovate {len(com)}")
+    controlla(len(com) == 20 * comunita, f"comunita' attese {20 * comunita}, trovate {len(com)}")
     nm = T.groupby(["Replica", "Composizione", "Scheda"]).Metodo.nunique()
     controlla((nm == 10).all(), f"comunita' con un numero di metodi diverso da 10: {int((nm != 10).sum())}")
     controlla(set(T.Metodo) == set(st.METODI), f"metodi inattesi: {sorted(set(T.Metodo) ^ set(st.METODI))}")
@@ -175,12 +176,13 @@ def incentivo_proprieta(D, agg: Path):
         return s.set_index(s.Fascia.astype(int).astype(str))
     fil = tau_agg("FairnessIndex", "AllineamentoVirtu_lordo")
     fis = tau_agg("FairnessIndex", "ForzaIncentivante")
-    for fa in ["1", "2", "3", "4"]:
+    bande = [fa for fa in ["1", "2", "3", "4"] if fa in v.index]     # 4 = 100% di prosumer
+    for fa in bande:
         macro(f(fil.loc[fa, "mediana"]), f"tau-b Fairness Index - allineamento lordo, fascia {fa} (mediana sulle repliche)",
               "Tau", "FairnessIndex", "AllineamentoVirtu_lordo", "Band", int(fa))
 
     righe = []
-    for fa in ["1", "2", "3", "4"]:
+    for fa in bande:
         righe.append({"Band": fa,
                       "Net virtuosity, prosumers": f(v.loc[fa, ("VirtuositaNetta", 1)]),
                       "Net virtuosity, consumers": f(v.loc[fa, ("VirtuositaNetta", 0)]) if fa != "4" else "--",
@@ -348,7 +350,7 @@ def stabilita(D, agg: Path):
     sh = T[(T.Metodo == SH) & (T.Gruppo == "households only")]
     m = sh.pivot_table(index="Fascia", columns="Membri", values="Nucleo", aggfunc="mean")
     m.to_csv(agg / "shapley_nel_nucleo_taglia_fascia.csv")
-    for n in m.columns:
+    for n in (m.columns if "4" in m.index else []):
         macro(p(m.loc["4", n]), f"% comunita' domestiche di fascia 4 con lo Shapley nel nucleo, {n} membri", "ShapleyCoreBandFourSize", int(n))
     macro(p(m.loc["1", n0]), f"lo stesso in fascia 1 a {n0} membri", "ShapleyCoreBandOneSmallest")
     macro(p(m.loc[["2", "3"]].values.max()), "massimo nelle fasce 2-3, su tutte le taglie", "ShapleyCoreBandsTwoThreeMax")
@@ -363,7 +365,7 @@ def stabilita(D, agg: Path):
         piu = G.xs(g, level="Gruppo").Eccesso.idxmax()
         macro(st.nome_metodo(piu), f"metodo con l'eccesso mediano piu' alto, {g}", "MostUnstable", nome)
     c = D["com"]
-    macro(p((c.Gruppo == "with firms").mean()), "% delle 5900 comunita' con imprese", "PctCommunitiesWithFirms")
+    macro(p((c.Gruppo == "with firms").mean()), f"% delle {len(c)} comunita' con imprese", "PctCommunitiesWithFirms")
 
     righe = []
     for mt in st.ordina_metodi(gr.Metodo.unique()):
@@ -506,6 +508,7 @@ def main(argv=None):
     ap.add_argument("--radice", default=str(ROOT / "outputs" / "repliche"))
     ap.add_argument("--blocco", default="unito")
     ap.add_argument("--out", default=str(ROOT / "outputs" / "tesi_finale"))
+    ap.add_argument("--comunita", type=int, default=295)
     a = ap.parse_args(argv)
     cart = Path(a.radice) / a.blocco
     out = Path(a.out)
@@ -514,7 +517,7 @@ def main(argv=None):
     (out / "tabelle").mkdir(parents=True, exist_ok=True)
     D = carica(cart)
     D["out"] = out
-    integrita(D)
+    integrita(D, a.comunita)
     for passo in (incentivo_proprieta, entro_gruppo, distanze, stabilita, miste, van, altro):
         passo(D, agg)
         print(f"  fatto: {passo.__name__}")

@@ -3,7 +3,7 @@
 Registro delle fonti esterne usate per **compilare** le schede CER, con l'elaborazione
 applicata a ciascuna. Le fonti usate per **generare o validare** i profili di carico
 stanno in [CER_LoadProfiles/README.md](CER_LoadProfiles/README.md) e
-[REPORT_VALIDAZIONE_LPG.md](REPORT_VALIDAZIONE_LPG.md).
+[REPORT_VALIDAZIONE_LPG.md](docs/validazione/REPORT_VALIDAZIONE_LPG.md).
 
 Ogni riga dei file in [`data/external/`](data/external/) porta nella colonna `source_id`
 l'identificativo della propria fonte. Lo stesso identificativo compare in ogni riga di

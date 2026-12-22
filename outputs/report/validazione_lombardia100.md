@@ -34,7 +34,7 @@ nome).
 
 Dove una cella richiede piu' famiglie dei template distinti disponibili, i
 template si ripetono con seed diversi (`_seed_stabile(label, indice)`). La
-Fase 4 ([REPORT_VALIDAZIONE_LPG.md](../../REPORT_VALIDAZIONE_LPG.md), §12) ha
+Fase 4 ([REPORT_VALIDAZIONE_LPG.md](../../docs/validazione/REPORT_VALIDAZIONE_LPG.md), §12) ha
 misurato che l'identita' dell'archetipo pesa 7,6 volte il seme: ripetere lo
 stesso archetipo con semi diversi e' quindi una scelta dichiarata, non un
 compromesso nascosto. Le celle piu' ripetute: "1 comp. pensionati" (17

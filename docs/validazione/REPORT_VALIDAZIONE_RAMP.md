@@ -166,7 +166,7 @@ il 6,9% ARERA), picco feriale.
 **Il passaggio `03` è il risultato metodologico più utile del lavoro**: una
 correzione fisicamente giusta — separare raffrescamento, riscaldamento e mezza
 stagione — ha *peggiorato* L1 da 0,0866 a 0,2991. È il caso che
-[`lpg_db/dati/validazione/NOTE_per_report.md`](CER_LoadProfiles/lpg_db/dati/validazione/NOTE_per_report.md)
+[`lpg_db/dati/validazione/NOTE_per_report.md`](../../CER_LoadProfiles/lpg_db/dati/validazione/NOTE_per_report.md)
 descrive per il lato domestico: una correzione più realistica di un parametro
 peggiora l'indicatore aggregato finché il resto del modello è sbagliato.
 Inseguire la metrica avrebbe portato a scartare la correzione giusta.

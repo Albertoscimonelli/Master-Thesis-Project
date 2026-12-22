@@ -348,7 +348,7 @@ sottoinsieme di cui va verificata la rappresentatività.
 > **Chiuso.** L'impianto di validazione non domestico esiste
 > (`CER_LoadProfiles/ramp_db/`), i tre archetipi sono stati misurati e corretti,
 > e ne sono nati due nuovi — `scuola_superiore` e `comune`. Risultati, difetti
-> residui e riproducibilità in [REPORT_VALIDAZIONE_RAMP.md](REPORT_VALIDAZIONE_RAMP.md);
+> residui e riproducibilità in [REPORT_VALIDAZIONE_RAMP.md](../validazione/REPORT_VALIDAZIONE_RAMP.md);
 > le misure passaggio per passaggio in `ramp_db/dati/validazione/`, dieci file
 > numerati.
 >

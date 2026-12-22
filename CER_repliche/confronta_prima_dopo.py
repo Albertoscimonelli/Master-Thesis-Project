@@ -70,7 +70,10 @@ def diverse(a: pd.DataFrame, b: pd.DataFrame, chiavi: list[str], ignora=()) -> i
         if pd.api.types.is_numeric_dtype(x) and pd.api.types.is_numeric_dtype(y):
             uguali = np.isclose(x.astype(float), y.astype(float), rtol=TOLL, atol=TOLL, equal_nan=True)
         else:
-            uguali = x.fillna("").astype(str) == y.fillna("").astype(str)
+            x, y = x.fillna("").astype(str), y.fillna("").astype(str)
+            if c == "PrimiAPari":     # "A = B" e "B = A" sono lo stesso pari merito
+                x, y = (v.str.split(" = ").map(sorted).str.join(" = ") for v in (x, y))
+            uguali = x == y
         male |= ~uguali
     return int(male.sum())
 

@@ -2,7 +2,8 @@
 
 aggrega_repliche.py calcola perdite, tau e varianza sulle sole comunita' domestiche
 (livello PA0, 560 comunita'). Questo script estende le stesse analisi a tutte le
-5.900 comunita' (20 repliche x 295 schede) e le separa per gruppo di composizione.
+comunita' (20 repliche x 295 schede = 5.900; 4.380 senza il 100% di prosumer) e le separa per
+gruppo di composizione.
 
 Legge  outputs/repliche/unito/rNN/tabelle/[LIVELLO/]sintesi/rimpianto_per_comunita.csv
        outputs/repliche/unito/rNN/tabelle/[LIVELLO/]sintesi/tau_per_cella.csv
@@ -69,6 +70,14 @@ def leggi(nome: str) -> pd.DataFrame:
             parti.append(x)
     d = pd.concat(parti, ignore_index=True)
     d["Gruppo"] = d.Livello.map(gruppo)
+    # La Fascia dei file di sintesi conta le penetrazioni presenti nel livello: dove mancano schede
+    # (livelli con edifici pubblici o imprese) parte da 1 piu' in alto. Vale quella della scheda PA0,
+    # come in aggrega_repliche.con_fascia.
+    b = d[d.Livello == "PA0"].drop_duplicates(["Replica", "Scheda"]).set_index(["Replica", "Scheda"]).Fascia
+    nuova = b.reindex(pd.MultiIndex.from_frame(d[["Replica", "Scheda"]])).to_numpy()
+    if np.isnan(nuova.astype(float)).any():
+        sys.exit(f"{nome}: schede senza la corrispondente del livello PA0")
+    d["Fascia"] = nuova.astype(int)
     return d
 
 
@@ -168,32 +177,33 @@ def main():
 
     # T1 - slide 13: % di comunita' in cui il meccanismo e' primo o pari merito
     t1 = (d.groupby(["Metodo", "Indicatore"]).Pari.mean() * 100).unstack().reindex(index=METODI, columns=IND)
-    t1.round(1).to_csv(OUT / "T01_poli_5900.csv")
+    t1.round(1).to_csv(OUT / "T01_poli_tutte.csv")
 
     # perdite per comunita' (base di T2-T6 e T10)
     L = perdite_per_comunita(d)
 
-    # T2 - slide 14: matrice dei costi 8x8 su tutte le 5.900
+    # T2 - slide 14: matrice dei costi 8x8 su tutte le comunita'
     r = per_replica(L)
     t2 = riassunto(r)
-    t2.round(4).to_csv(OUT / "T02_matrice_perdite_5900.csv")
-    t2.mediana.unstack().reindex(index=IND, columns=IND).round(2).to_csv(OUT / "T02_matrice_perdite_5900_mediana.csv")
+    t2.round(4).to_csv(OUT / "T02_matrice_perdite_tutte.csv")
+    t2.mediana.unstack().reindex(index=IND, columns=IND).round(2).to_csv(OUT / "T02_matrice_perdite_tutte_mediana.csv")
 
-    # T3 - slide 15 / dispensa: perdite per fascia di penetrazione, tutte le 5.900
+    # T3 - slide 15 / dispensa: perdite per fascia di penetrazione, tutte le comunita'
     t3 = riassunto(per_replica(L, ["Fascia"]), ["Fascia"])
-    t3.round(4).to_csv(OUT / "T03_perdite_per_fascia_5900.csv")
+    t3.round(4).to_csv(OUT / "T03_perdite_per_fascia_tutte.csv")
 
     # T4 - dispensa / supporto: perdite per gruppo di composizione
     t4 = pd.concat({"Tutte": t2.mediana, **{g: riassunto(per_replica(L[L.Gruppo == g])).mediana for g in GRUPPI}},
                    axis=1)
     t4.round(4).to_csv(OUT / "T04_perdite_per_gruppo.csv")
 
-    # T5 - slide 15: perdite per gruppo x fascia (+ quante repliche hanno fascia 1 > fascia 4)
+    # T5 - slide 15: perdite per gruppo x fascia (+ quante repliche hanno fascia 1 > ultima fascia)
     rgf = per_replica(L, ["Gruppo", "Fascia"])
     t5 = riassunto(rgf, ["Gruppo", "Fascia"])
     t5.round(4).to_csv(OUT / "T05_perdite_gruppo_fascia.csv")
     w = rgf.unstack("Fascia")
-    pd.DataFrame({"repliche_f1_maggiore_f4": (w[1] > w[4]).groupby(["A", "B", "Gruppo"]).sum(),
+    ultima = w.columns.max()     # 4, oppure 3 senza il 100% di prosumer
+    pd.DataFrame({f"repliche_f1_maggiore_f{ultima}": (w[1] > w[ultima]).groupby(["A", "B", "Gruppo"]).sum(),
                   "repliche": w[1].groupby(["A", "B", "Gruppo"]).count()}).to_csv(OUT / "T05b_verso_per_replica.csv")
 
     # T6 - supporto: perdite per numero di edifici pubblici e di imprese (16 livelli)
@@ -211,7 +221,7 @@ def main():
     t7 = pd.concat(righe).reset_index()[["Insieme", "Metodo", "Indicatore", "mediana", "q1", "q3"]]
     t7.round(4).to_csv(OUT / "T07_punteggi_mediani.csv", index=False)
     t7[t7.Insieme == "Tutte"].pivot(index="Metodo", columns="Indicatore", values="mediana") \
-        .reindex(index=METODI, columns=IND).round(2).to_csv(OUT / "T07_punteggi_mediani_5900.csv")
+        .reindex(index=METODI, columns=IND).round(2).to_csv(OUT / "T07_punteggi_mediani_tutte.csv")
 
     # T8 - slide 16 e supporto 23: caso peggiore = minimo degli otto punteggi mediani
     def peggiore(s):
@@ -225,7 +235,7 @@ def main():
                      .min(axis=1).unstack(0) for k, s in insiemi.items()}, axis=1).loc[t8.index]
     t8b.round(2).to_csv(OUT / "T08_caso_peggiore_gruppo_fascia.csv")
 
-    # T9 - slide 17: scomposizione della varianza dei punteggi, tutte le 5.900, dieci meccanismi
+    # T9 - slide 17: scomposizione della varianza dei punteggi, tutte le comunita', dieci meccanismi
     righe = []
     for (m, i), s in d.groupby(["Metodo", "Indicatore"]):
         q = scomponi(s, "Score")
@@ -235,7 +245,7 @@ def main():
     col = ["pen", "size", "comp", "inter", "part"]
     t9 = V.groupby("Indicatore").apply(
         lambda g: pd.Series({c: np.average(g[c], weights=g.SST) for c in col}), include_groups=False).reindex(IND)
-    (100 * t9).round(1).to_csv(OUT / "T09_varianza_punteggi_5900.csv")
+    (100 * t9).round(1).to_csv(OUT / "T09_varianza_punteggi_tutte.csv")
 
     # T10 - dispensa: scomposizione della varianza delle perdite, per coppia
     righe = []

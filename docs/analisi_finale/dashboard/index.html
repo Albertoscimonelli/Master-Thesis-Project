@@ -1,0 +1,230 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.cer h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0 0 var(--cds-gap-sm)}
+.cer h2{font-size:var(--cds-font-size-heading);margin:0 0 var(--cds-gap-xs)}
+.cer p{margin:0 0 var(--cds-gap-sm)}
+.cer .muted{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.cer nav{display:flex;flex-wrap:wrap;gap:var(--cds-gap-sm);margin:var(--cds-gap-md) 0}
+.cer nav button{border:1px solid var(--color-border-line);background:var(--color-panel);color:var(--color-fg);border-radius:var(--cds-radius);padding:6px 12px;cursor:pointer}
+.cer nav button[aria-selected="true"]{border-color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+.cer .card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);margin-bottom:var(--cds-gap-md);min-width:0}
+.cer .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--cds-gap-md);margin-bottom:var(--cds-gap-md)}
+.cer .kpis .card{margin:0}
+.cer .big{font-family:var(--font-anthropic-serif);font-size:var(--cds-font-size-title);font-variant-numeric:tabular-nums}
+.cer .wrap{overflow:auto;max-height:520px}
+.cer table{border-collapse:collapse;font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
+.cer th,.cer td{border-bottom:1px solid var(--color-border-line);padding:4px 8px;text-align:right;white-space:nowrap}
+.cer th:first-child,.cer td:first-child{text-align:left}
+.cer thead th{position:sticky;top:0;background:var(--color-panel)}
+.cer svg text{fill:var(--cds-text-secondary);font-size:11px}
+.cer img{max-width:100%;background:#fff;border-radius:var(--cds-radius)}
+.cer .fig2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:var(--cds-gap-md)}
+.cer .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:var(--cds-font-size-caption);margin-bottom:4px}
+.cer .sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}
+.cer pre{white-space:pre-wrap;font-size:var(--cds-font-size-caption)}
+.cer label{margin-right:var(--cds-gap-md);font-size:var(--cds-font-size-caption)}
+</style>
+<div class="cer">
+<h1>Analisi CER senza le comunità al 100% di prosumer</h1>
+<p>Miglior caso peggiore fra i meccanismi: <b data-draw="head" data-source="t08">—</b>. 219 comunità per replica invece di 295, 20 repliche.</p>
+<nav role="tablist">
+<button type="button" data-tab="ris" aria-selected="true">Risultati</button>
+<button type="button" data-tab="sint" aria-selected="false">Differenze in sintesi</button>
+<button type="button" data-tab="det" aria-selected="false">Differenze in dettaglio</button>
+<button type="button" data-tab="ctl" aria-selected="false">Controlli</button>
+</nav>
+
+<section id="ris">
+<div class="card" id="c-poli"><h2>T1. Quanto spesso ogni meccanismo è primo o a pari merito</h2><p class="muted">Percentuale di comunità, per indicatore.</p><div class="wrap" data-draw="t01" data-source="t01"></div></div>
+<div class="card" id="c-punt"><h2>T7. Punteggio mediano (1 = migliore)</h2><label>Insieme <select class="dash-select" data-draw="sel7" data-source="t07"></select></label><div class="wrap" data-draw="t07" data-source="t07"></div></div>
+<div class="card" id="c-peg"><h2>T8. Caso peggiore per gruppo di comunità</h2><p class="muted">Minimo degli otto punteggi mediani. H = sole famiglie, PA = edifici pubblici, SME = imprese.</p><div class="wrap" data-draw="t08" data-source="t08"></div></div>
+<div class="card" id="c-costi"><h2>T2. Matrice dei costi: perdita su B scegliendo il migliore su A</h2><p class="muted">Righe: indicatore scelto. Colonne: indicatore sacrificato. 0 = nessuna perdita, 1 = massima.</p><div class="wrap" data-draw="t02" data-source="t02"></div></div>
+<div class="card" id="c-var"><h2>T9. Da cosa dipende la varianza dei punteggi</h2><p class="muted">Quote percentuali.</p><div data-draw="t09" data-source="t09"></div></div>
+<div class="card" id="c-fasce"><h2>T5. Perdita per fascia di penetrazione e gruppo</h2><label>Coppia (scelto → sacrificato) <select class="dash-select" data-draw="sel5" data-source="t05"></select></label><div data-draw="t05" data-source="t05"></div></div>
+<div class="card" id="c-tau"><h2>T11. Accordo fra indicatori (τ di Kendall) per fascia e gruppo</h2><label>Coppia <select class="dash-select" data-draw="sel11" data-source="t11"></select></label><div data-draw="t11" data-source="t11"></div></div>
+<div class="card" id="c-tutte"><h2>Tutte le tabelle</h2>
+<label>Tabella <select class="dash-select" data-all>
+<option value="t01">T1 poli</option><option value="t02">T2 matrice delle perdite</option><option value="t03">T3 perdite per fascia</option><option value="t04">T4 perdite per gruppo</option><option value="t05">T5 perdite per gruppo e fascia</option><option value="t06">T6 perdite nei 16 livelli</option><option value="t07">T7 punteggi mediani</option><option value="t08">T8 caso peggiore</option><option value="t09">T9 varianza dei punteggi</option><option value="t10">T10 varianza delle perdite</option><option value="t11">T11 tau per gruppo e fascia</option><option value="perdite">Perdite (famiglie, con intervalli)</option><option value="tau">Tau (famiglie, con intervalli)</option><option value="varianza">Varianza (famiglie)</option><option value="soglia">Soglia del 55%</option><option value="van">VAN senza incentivo</option><option value="rob">Robustezza delle conclusioni</option></select></label>
+<div class="wrap" data-draw="all"></div></div>
+<div class="card" id="c-fig"><h2>Figure</h2><label>Figura <select class="dash-select" data-figsel>
+<option value="g01">G01 Chi è primo su ogni indicatore</option><option value="g02">G02 Accordo per fascia</option><option value="g03">G03 Inversioni</option><option value="g04">G04 Varianza</option><option value="g05">G05 Composizione</option><option value="g06">G06 Perdite</option><option value="g07">G07 Insieme ridotto</option><option value="g08">G08 Pareto</option><option value="g09">G09 Soglia</option><option value="g10">G10 VAN</option><option value="g11">G11 Quota ai prosumer</option><option value="g12">G12 Stabilità per taglia</option><option value="g13">G13 Robustezza</option><option value="f01">F01 Valori grezzi</option><option value="f02">F02 Profili dei meccanismi</option><option value="f03">F03 Sintesi meccanismi e metriche</option><option value="f06">F06 Scomposizione della varianza</option><option value="f07">F07 Posta in gioco</option><option value="f08">F08 Compromessi</option><option value="f09">F09 Quota ai prosumer per penetrazione</option><option value="f10">F10 Effetto della composizione</option><option value="f11">F11 Scala e quote PA</option><option value="f12">F12 Accordo fra indicatori</option></select></label>
+<div data-draw="fig"></div></div>
+</section>
+
+<section id="sint" hidden>
+<div class="kpis">
+<div class="card"><h2>Caso peggiore: Shapley</h2><div data-draw="k-sh" data-source="diff">—</div></div>
+<div class="card"><h2>Caso peggiore: Weighted Solidarity</h2><div data-draw="k-ws" data-source="diff">—</div></div>
+<div class="card"><h2>Varianza del Fairness Index dovuta alla composizione (%)</h2><div data-draw="k-comp" data-source="diff">—</div></div>
+<div class="card"><h2>Perdita forza incentivante → Fairness Index</h2><div data-draw="k-loss" data-source="diff">—</div></div>
+<div class="card"><h2>Varianza della forza incentivante dovuta alla penetrazione (famiglie)</h2><div data-draw="k-pen" data-source="diff">—</div></div>
+<div class="card"><h2>Comunità di sole famiglie oltre la soglia del 55% (il totale passa da 560 a 420)</h2><div data-draw="k-soglia" data-source="diff">—</div></div>
+</div>
+<div class="card" id="c-verd"><h2>Conclusioni di robustezza</h2><p class="muted">"Sparita" = la conclusione riguardava la fascia 4, che non esiste più.</p><div data-draw="verd" data-source="verdetti"></div><div class="wrap" data-draw="verdlist" data-source="verdetti"></div></div>
+<div class="card" id="c-s8"><h2>Caso peggiore di ogni meccanismo, prima e dopo</h2><div data-draw="s8" data-source="diff"></div></div>
+<div class="card" id="c-s9"><h2>Quota di varianza dovuta alla composizione (%), prima e dopo</h2><div data-draw="s9" data-source="diff"></div></div>
+<div class="card" id="c-spen"><h2>Quota di varianza dovuta alla penetrazione (famiglie), prima e dopo</h2><div data-draw="spen" data-source="diff"></div></div>
+</section>
+
+<section id="det" hidden>
+<div class="card" id="c-det"><h2>Ogni grandezza, prima e dopo</h2>
+<label>Tabella <select class="dash-select" data-draw="seltab" data-source="diff"></select></label>
+<label>Misura <select class="dash-select" data-draw="selmis" data-source="diff"></select></label>
+<p class="muted">Fino a 25 voci con la differenza più grande nel grafico; la tabella le riporta tutte. "—" = la voce esiste solo prima o solo dopo.</p>
+<div data-draw="dchart" data-source="diff"></div><div class="wrap" data-draw="dtable" data-source="diff"></div></div>
+<div class="card" id="c-figd"><h2>Figure prima e dopo</h2><label>Figura <select class="dash-select" data-cmpsel>
+<option value="01">G01 Chi è primo</option><option value="02">G02 Accordo per fascia</option><option value="03">G03 Inversioni</option><option value="04">G04 Varianza</option><option value="05">G05 Composizione</option><option value="06">G06 Perdite</option><option value="07">G07 Insieme ridotto</option><option value="08">G08 Pareto</option><option value="09">G09 Soglia</option><option value="10">G10 VAN</option><option value="11">G11 Quota ai prosumer</option><option value="12">G12 Stabilità per taglia</option><option value="13">G13 Robustezza</option></select></label>
+<div data-draw="cmp"></div></div>
+</section>
+
+<section id="ctl" hidden>
+<div class="card" id="c-ctl"><h2>Controlli di coerenza</h2><p>Le comunità rimaste e le fasce 1-3 devono avere gli stessi numeri nelle due analisi. Registro del confronto:</p><div data-draw="ctl" data-source="controlli"></div></div>
+<div class="card"><h2>Come leggere "prima" e "dopo"</h2><p>Prima = tutte le 295 comunità per replica. Dopo = le 219 senza le schede al 100% di prosumer. Le tabelle della presentazione usano in entrambi i casi le fasce corrette (presa dalla scheda del livello di sole famiglie).</p></div>
+</section>
+</div>
+<script>
+const root = document.querySelector('.cer');
+const tabs = root.querySelectorAll('nav button'), secs = root.querySelectorAll('section');
+const show = (id) => { secs.forEach(s => s.hidden = s.id !== id); tabs.forEach(b => b.setAttribute('aria-selected', b.dataset.tab === id)); };
+tabs.forEach(b => b.addEventListener('click', () => { show(b.dataset.tab); dash.setLink(b.dataset.tab); }));
+if (['ris','sint','det','ctl'].includes(location.hash.slice(1))) show(location.hash.slice(1));
+
+const rows = (id) => { const d = dash.data(id); return d.status === 'ok' ? d.data : null; };
+const cols = (id) => dash.data(id).columns;
+const num = (v) => v === null || v === undefined || v === '' ? null : (isNaN(+v) ? null : +v);
+const fmt = (v, d = 2) => { const n = num(v); return n === null ? (v ?? '—') : (Number.isInteger(n) ? String(n) : n.toFixed(Math.abs(n) >= 100 ? 1 : d)); };
+const wait = (el, id) => { el.textContent = dash.data(id).status === 'error' ? 'Dati non disponibili.' : '—'; };
+const sel = {s7:'Tutte', p5:null, p11:null, tab:'T08', mis:'Tutte'};
+
+function table(el, head, body, heat) {
+  el.textContent = '';
+  const t = d3.select(el).append('table');
+  t.append('thead').append('tr').selectAll('th').data(head).join('th').text(d => d);
+  const tr = t.append('tbody').selectAll('tr').data(body).join('tr');
+  tr.selectAll('td').data(r => r).join('td').text((v, i) => i === 0 ? v : fmt(v))
+    .style('background', (v, i) => heat && i > 0 && num(v) !== null ? `color-mix(in srgb, ${dash.colors[0]} ${Math.round(Math.min(1, Math.max(0, num(v) / heat)) * 55)}%, transparent)` : null);
+}
+function plain(name, id, heat) {
+  dash.draw(name, (el) => { const r = rows(id); if (!r) return wait(el, id); const c = cols(id);
+    table(el, c, r.map(x => c.map(k => x[k])), heat); });
+}
+plain('t01', 't01', 100); plain('t02', 't02', 1); plain('t08', 't08', 0.5);
+
+function options(el, values, current, onpick) {
+  el.replaceChildren(...values.map(v => new Option(v, v)));
+  el.value = current; el.onchange = () => onpick(el.value);
+}
+dash.draw('head', (el) => { const r = rows('t08'); if (!r) return wait(el, 't08');
+  const s = [...r].sort((a, b) => b.Tutte - a.Tutte)[0]; el.textContent = `${s.Metodo} (${fmt(s.Tutte)})`; });
+
+dash.draw('sel7', (el) => { const r = rows('t07'); if (!r) return;
+  options(el, [...new Set(r.map(x => x.Insieme))], sel.s7, v => { sel.s7 = v; dash.draw('t07'); }); });
+dash.draw('t07', (el) => { const r = rows('t07'); if (!r) return wait(el, 't07');
+  const f = r.filter(x => x.Insieme === sel.s7), ind = [...new Set(f.map(x => x.Indicatore))];
+  table(el, ['Metodo', ...ind], d3.groups(f, x => x.Metodo).map(([m, g]) => [m, ...ind.map(i => g.find(x => x.Indicatore === i)?.mediana)]), 1); });
+
+function legend(el, names) {
+  const l = d3.select(el).append('div').attr('class', 'legend');
+  names.forEach((n, i) => { const s = l.append('span'); s.append('span').attr('class', 'sw').style('background', dash.colors[i]); s.append('span').text(n); });
+}
+dash.draw('t09', (el) => { const r = rows('t09'); if (!r) return wait(el, 't09');
+  el.textContent = '';
+  const keys = ['pen','size','comp','inter','part'], lab = ['penetrazione','taglia','composizione','interazioni','partecipanti'];
+  legend(el, lab);
+  const W = Math.max(300, el.clientWidth), L = 150, h = 24, x = d3.scaleLinear([0, 100], [L, W - 8]);
+  const svg = d3.select(el).append('svg').attr('width', W).attr('height', r.length * h + 4).attr('role', 'img').attr('aria-label', 'Scomposizione della varianza per indicatore');
+  r.forEach((row, j) => { let a = 0;
+    svg.append('text').attr('x', 0).attr('y', j * h + 15).text(row.Indicatore);
+    keys.forEach((k, i) => { const v = +row[k]; const rc = svg.append('rect').attr('x', x(a) + 1).attr('y', j * h + 3).attr('height', h - 7).attr('width', Math.max(0, x(a + v) - x(a) - 2)).style('fill', dash.colors[i]);
+      rc.append('title').text(`${row.Indicatore}, ${lab[i]}: ${v}%`); a += v; }); });
+});
+
+function lines(el, f, label) {
+  el.textContent = '';
+  const gruppi = ['H','H+PA','H+SME','H+PA+SME']; legend(el, gruppi);
+  const W = Math.max(300, el.clientWidth), H = 240;
+  const ext = d3.extent(f.flatMap(d => [+d.mediana, +d.p10, +d.p90]).concat([0]));
+  const x = d3.scalePoint([1, 2, 3], [44, W - 20]).padding(.2), y = d3.scaleLinear(ext, [H - 26, 8]).nice();
+  const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', label);
+  y.ticks(5).forEach(t => { svg.append('line').attr('x1', 40).attr('x2', W - 8).attr('y1', y(t)).attr('y2', y(t)).style('stroke', 'var(--cds-chart-grid)'); svg.append('text').attr('x', 0).attr('y', y(t) + 4).text(t); });
+  [1,2,3].forEach(v => svg.append('text').attr('x', x(v)).attr('y', H - 8).attr('text-anchor', 'middle').text('fascia ' + v));
+  gruppi.forEach((g, i) => { const s = f.filter(d => d.Gruppo === g).sort((a, b) => a.Fascia - b.Fascia), dx = (i - 1.5) * 5;
+    svg.append('path').attr('d', d3.line(d => x(+d.Fascia) + dx, d => y(+d.mediana))(s)).style('fill', 'none').style('stroke', dash.colors[i]).style('stroke-width', 2);
+    s.forEach(d => { svg.append('line').attr('x1', x(+d.Fascia) + dx).attr('x2', x(+d.Fascia) + dx).attr('y1', y(+d.p10)).attr('y2', y(+d.p90)).style('stroke', dash.colors[i]).style('opacity', .5);
+      svg.append('circle').attr('cx', x(+d.Fascia) + dx).attr('cy', y(+d.mediana)).attr('r', 4).style('fill', dash.colors[i]).append('title').text(`${g}, fascia ${d.Fascia}: ${fmt(d.mediana, 3)} (10-90%: ${fmt(d.p10, 3)} – ${fmt(d.p90, 3)})`); }); });
+  const t = d3.select(el).append('div').attr('class', 'wrap').node();
+  table(t, ['Gruppo','fascia 1','fascia 2','fascia 3'], gruppi.map(g => [g, ...[1,2,3].map(v => f.find(d => d.Gruppo === g && +d.Fascia === v)?.mediana)]));
+}
+for (const [selName, chart, id, key, start] of [['sel5','t05','t05','p5','ForzaIncentivante → FairnessIndex'], ['sel11','t11','t11','p11','Gini → ForzaIncentivante']]) {
+  const pair = d => `${d.A} → ${d.B}`;
+  dash.draw(selName, (el) => { const r = rows(id); if (!r) return;
+    const v = [...new Set(r.map(pair))]; sel[key] ??= v.includes(start) ? start : v[0];
+    options(el, v, sel[key], x => { sel[key] = x; dash.draw(chart); }); });
+  dash.draw(chart, (el) => { const r = rows(id); if (!r) return wait(el, id);
+    const v = [...new Set(r.map(pair))]; sel[key] ??= v.includes(start) ? start : v[0];
+    lines(el, r.filter(d => pair(d) === sel[key]), sel[key]); });
+}
+
+const allSel = root.querySelector('[data-all]');
+allSel.addEventListener('change', () => dash.draw('all'));
+dash.draw('all', (el) => { const id = allSel.value, r = rows(id); if (!r) return wait(el, id); const c = cols(id); table(el, c, r.map(x => c.map(k => x[k]))); });
+
+const FIG = {g01:'809f81becd303eb25529efde79b09d55',g02:'7138aefe06d2defe7014ddafe297ecd6',g03:'b16a2dc1e3d675f0c103ffd841c76f96',g04:'c8355fbc7518b344fcb8ccfdafba7803',g05:'fe83882df6b7b7a965d962ee804ff6f3',g06:'264a02380c1d81b96ce1b0eb3181901d',g07:'4c8ed5663aa2bab3492c57ec1cb156ba',g08:'5f5edf3e3219e937d2c65dc07f003e70',g09:'445b99192345edc1082aad79b829f121',g10:'8eb6442c2a78d1e66608567f5294579a',g11:'e783cfa4593718bd0e828f8bdc940363',g12:'3f3142e23ea58778d9fae9e607eef3b8',g13:'753f3086eab337a78210494bc4b1ae65',f01:'118d1deee25ae6251125606f946e07b9',f02:'6c8dd88d007ac9c5995c8bce7ee6886d',f03:'fa5b4e0c4bca1e01cdfd3a771644cf57',f06:'440fa81ce97fef80b79eae913604314c',f07:'9dff72a5a20b1ca6eea923f77fdb11c4',f08:'b7370b4bbcd50fc6aac86e2b5d95657d',f09:'3b62fd4ad56ff4877ebd747653479d64',f10:'e6bb27383ec9a40e7aca116c7ac31bfc',f11:'9bc3697b548c95188b44dca3e278ed19',f12:'ee1364b068b4e47d1a4981f2709cb46d'};
+const PRIMA = {'01':'0165397a15ea4177a23ae55880eb8ccb','02':'b3bd28ee5b9b7c9ae8cdebc7d442c4b5','03':'83c07feeca8a3f3643e5665b6ccaca25','04':'8281e2254caf372ff05e7d501e2ae22f','05':'a42502486434afa2d73854242988e8e9','06':'2fb343c0dd53a36c08db3fe7c71165b5','07':'b6009790f20008640bfb0ff1fd0d9f9e','08':'61d802f1f0f5a24f3acf0e37156fb38a','09':'835cd8c4c3b56ed9e808f86301a2a69d','10':'e6fd7417de1c2ddb580f96b7c24a23ee','11':'199d66d387ef3ff266f16da577e57cd0','12':'f62e2d6c781d770d9972b46e8d756e57','13':'2303fbe521d6331c84f62903594eb889'};
+const img = (parent, id, alt) => d3.select(parent).append('img').attr('src', '/_blob/' + id).attr('alt', alt);
+const figSel = root.querySelector('[data-figsel]');
+figSel.addEventListener('change', () => dash.draw('fig'));
+dash.draw('fig', (el) => { el.textContent = ''; img(el, FIG[figSel.value], figSel.selectedOptions[0].textContent); });
+const cmpSel = root.querySelector('[data-cmpsel]');
+cmpSel.addEventListener('change', () => dash.draw('cmp'));
+dash.draw('cmp', (el) => { el.textContent = ''; const g = d3.select(el).append('div').attr('class', 'fig2');
+  for (const [t, id] of [['Prima', PRIMA[cmpSel.value]], ['Dopo', FIG['g' + cmpSel.value]]]) { const d = g.append('div'); d.append('h2').text(t); img(d.node(), id, `${t}: ${cmpSel.selectedOptions[0].textContent}`); } });
+
+const pick = (tab, voce, mis) => (rows('diff') || []).find(d => d.Tabella === tab && d.Voce === voce && d.Misura === mis);
+function kpi(name, tab, voce, mis, d = 2) {
+  dash.draw(name, (el) => { const r = pick(tab, voce, mis); if (!r) return wait(el, 'diff');
+    el.textContent = ''; const s = d3.select(el);
+    s.append('div').attr('class', 'big').text(`${fmt(r.Prima, d)} → ${fmt(r.Dopo, d)}`);
+    const diff = +r.Differenza; s.append('div').attr('class', 'muted').text(`prima → dopo, differenza ${diff > 0 ? '+' : ''}${fmt(diff, d)}`); });
+}
+kpi('k-sh', 'T08', 'Shapley', 'Tutte'); kpi('k-ws', 'T08', 'Weighted Solidarity', 'Tutte');
+kpi('k-comp', 'T09', 'FairnessIndex', 'comp', 1); kpi('k-loss', 'T02', 'ForzaIncentivante | FairnessIndex', 'mediana');
+kpi('k-pen', 'varianza', 'ForzaIncentivante', 'penetrazione'); kpi('k-soglia', 'soglia', 'households only', 'Sopra55', 0);
+
+function dumbbell(el, data, label) {
+  el.textContent = ''; legend(el, ['prima', 'dopo']);
+  if (!data.length) { d3.select(el).append('p').text('Nessuna voce.'); return; }
+  const W = Math.max(320, el.clientWidth), L = Math.min(330, W * .45), h = 20;
+  const vals = data.flatMap(d => [num(d.Prima), num(d.Dopo)]).filter(v => v !== null).concat([0]);
+  const x = d3.scaleLinear(d3.extent(vals), [L, W - 16]).nice(), H = data.length * h + 24;
+  const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', label);
+  x.ticks(W < 500 ? 3 : 6).forEach(t => { svg.append('line').attr('x1', x(t)).attr('x2', x(t)).attr('y1', 0).attr('y2', H - 20).style('stroke', 'var(--cds-chart-grid)'); svg.append('text').attr('x', x(t)).attr('y', H - 6).attr('text-anchor', 'middle').text(t); });
+  data.forEach((d, j) => { const y = j * h + 10, a = num(d.Prima), b = num(d.Dopo), max = Math.floor((L - 8) / 6);
+    const name = d.Voce.replaceAll(' | ', ', ');
+    svg.append('text').attr('x', 0).attr('y', y + 4).text(name.length > max ? name.slice(0, max - 1) + '…' : name).append('title').text(name);
+    if (a !== null && b !== null) svg.append('line').attr('x1', x(a)).attr('x2', x(b)).attr('y1', y).attr('y2', y).style('stroke', 'var(--cds-chart-axis)').style('stroke-width', 2);
+    [a, b].forEach((v, i) => { if (v !== null) svg.append('circle').attr('cx', x(v)).attr('cy', y).attr('r', i ? 4 : 5).style('fill', i ? dash.colors[1] : 'var(--color-panel)').style('stroke', i ? dash.colors[1] : dash.colors[0]).style('stroke-width', 2).append('title').text(`${name} (${i ? 'dopo' : 'prima'}): ${fmt(v, 3)}`); }); });
+}
+const bySize = (a, b) => Math.abs(num(b.Differenza) ?? 0) - Math.abs(num(a.Differenza) ?? 0);
+for (const [name, tab, mis] of [['s8','T08','Tutte'], ['s9','T09','comp'], ['spen','varianza','penetrazione']])
+  dash.draw(name, (el) => { const r = rows('diff'); if (!r) return wait(el, 'diff');
+    dumbbell(el, r.filter(d => d.Tabella === tab && d.Misura === mis).sort((a, b) => num(b.Dopo) - num(a.Dopo)), name); });
+
+dash.draw('seltab', (el) => { const r = rows('diff'); if (!r) return;
+  options(el, [...new Set(r.map(d => d.Tabella))], sel.tab, v => { sel.tab = v; sel.mis = rows('diff').find(d => d.Tabella === v).Misura; dash.draw('selmis'); dash.draw('dchart'); dash.draw('dtable'); }); });
+dash.draw('selmis', (el) => { const r = rows('diff'); if (!r) return;
+  options(el, [...new Set(r.filter(d => d.Tabella === sel.tab).map(d => d.Misura))], sel.mis, v => { sel.mis = v; dash.draw('dchart'); dash.draw('dtable'); }); });
+const current = () => rows('diff').filter(d => d.Tabella === sel.tab && d.Misura === sel.mis).sort(bySize);
+dash.draw('dchart', (el) => { if (!rows('diff')) return wait(el, 'diff'); dumbbell(el, current().slice(0, 25), `${sel.tab} ${sel.mis}`); });
+dash.draw('dtable', (el) => { if (!rows('diff')) return wait(el, 'diff');
+  table(el, ['Voce','Prima','Dopo','Differenza'], current().map(d => [d.Voce.replaceAll(' | ', ', '), d.Prima ?? '—', d.Dopo ?? '—', d.Differenza ?? '—'])); });
+
+dash.draw('verd', (el) => { const r = rows('verdetti'); if (!r) return wait(el, 'verdetti');
+  table(el, ['Esito','Conclusioni'], d3.rollups(r, v => v.length, d => d.Esito)); });
+dash.draw('verdlist', (el) => { const r = rows('verdetti'); if (!r) return wait(el, 'verdetti');
+  table(el, ['Conclusione (non uguali)','Verdetto prima','Verdetto dopo','Esito'], r.filter(d => d.Esito !== 'uguale').map(d => [d.Conclusione, d.Verdetto_prima ?? '—', d.Verdetto_dopo ?? '—', d.Esito])); });
+
+dash.draw('ctl', (el) => { const d = dash.data('controlli'); if (d.status !== 'ok') return wait(el, 'controlli');
+  el.textContent = ''; d3.select(el).append('pre').text(typeof d.data === 'string' ? d.data : JSON.stringify(d.data)); });
+</script>

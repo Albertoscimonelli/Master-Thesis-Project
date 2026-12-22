@@ -18,6 +18,7 @@
 #   6. unisci_per_figure.py + grafici_metodi.py   figure descrittive F01-F13 su tutte le repliche
 #   7. tesi_finale.py            <out>/rapporto.html (figure), numeri_tesi.tex, tabelle/*.tex
 #   8. rapporto_repliche.py      outputs/report/RISULTATI_repliche_<data>.html (rapporto commentato)
+#   9. tabelle_presentazione.py  T01-T11 -> aggregato/presentazione/ (LEGGIMI_tabelle_presentazione.md)
 # Si ferma al primo passo che fallisce e dice quale. Registro in <out>/analisi_finale.log.
 set -u
 cd "$(dirname "$0")/.." || exit 1
@@ -93,6 +94,7 @@ RAPPORTO="outputs/report/RISULTATI_repliche_$(date +%F).html"
 [ "$RADICE" = "outputs/repliche" ] || RAPPORTO="$OUT/RISULTATI_repliche.html"
 passo 8 "rapporto commentato" $PY -I CER_repliche/rapporto_repliche.py --blocco "$RADICE/unito" --uscita "$RAPPORTO" \
     --comunita "$COMUNITA"
+passo 9 "tabelle della presentazione (T01-T11)" $PY -I CER_repliche/tabelle_presentazione.py "$RADICE/unito"
 
 echo "" | tee -a "$LOG"
 echo "Analisi completa in $(( ($(date +%s) - INIZIO) / 60 )) min." | tee -a "$LOG"
@@ -101,4 +103,5 @@ echo "  pagina delle figure: $OUT/rapporto.html" | tee -a "$LOG"
 echo "  numeri per LaTeX:    $OUT/numeri_tesi.tex" | tee -a "$LOG"
 echo "  tabelle LaTeX:       $OUT/tabelle/" | tee -a "$LOG"
 echo "  figure:              $OUT/figure/ (G01-G13), $OUT/figure_descrittive/ (F01-F13)" | tee -a "$LOG"
+echo "  tabelle presentazione: $RADICE/unito/aggregato/presentazione/" | tee -a "$LOG"
 echo "  numeri in chiaro:    $RADICE/unito/aggregato/sintesi.md, robustezza.csv, van.csv, soglia.csv" | tee -a "$LOG"

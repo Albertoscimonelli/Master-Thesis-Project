@@ -1,0 +1,33 @@
+livelli trovati in outputs/repliche_senza100/unito/insieme/tables: PA0 (420 comunita'), ND1 (240 comunita'), ND1_PA1 (240 comunita'), ND1_PA2 (240 comunita'), ND1_PA3 (240 comunita'), ND2 (240 comunita'), ND2_PA1 (240 comunita'), ND2_PA2 (240 comunita'), ND2_PA3 (220 comunita'), ND3 (240 comunita'), ND3_PA1 (240 comunita'), ND3_PA2 (220 comunita'), ND3_PA3 (180 comunita'), PA1 (420 comunita'), PA2 (400 comunita'), PA3 (360 comunita')
+
+comunita' in cui ciascun indicatore discrimina (soglia di rilevanza):
+Livello                  ND1  ND1_PA1  ND1_PA2  ND1_PA3  ND2  ND2_PA1  ND2_PA2  ND2_PA3  ND3  ND3_PA1  ND3_PA2  ND3_PA3  PA0  PA1  PA2  PA3
+Indicatore                                                                                                                                 
+AllineamentoVirtu        240      240      240      240  240      240      240      220  240      240      220      180  420  420  400  360
+AllineamentoVirtu_lordo  240      240      240      240  240      240      240      220  240      240      220      180  420  420  400  360
+CoalizioniInstabili      240      240      240      240  240      240      240      220  240      240      220      180  420  420  400  360
+EccessoMax_EUR           240      240      240      240  240      240      240      220  240      240      220      180  420  420  400  360
+FairnessIndex            240      240      240      240  240      240      240      220  240      240      220      180  420  420  400  360
+ForzaIncentivante        240      240      240      240  240      240      240      220  240      240      220      180  420  420  400  360
+Gini                     240      240      240      240  240      240      240      220  240      240      220      180  420  420  400  360
+Sigma                    240      240      240      240  240      240      240      220  240      240      220      180  420  420  400  360
+
+livelli nell'export: ND1 (240 comunita'), ND1_PA1 (240 comunita'), ND1_PA2 (240 comunita'), ND1_PA3 (240 comunita'), ND2 (240 comunita'), ND2_PA1 (240 comunita'), ND2_PA2 (240 comunita'), ND2_PA3 (220 comunita'), ND3 (240 comunita'), ND3_PA1 (240 comunita'), ND3_PA2 (220 comunita'), ND3_PA3 (180 comunita'), PA0 (420 comunita'), PA1 (420 comunita'), PA2 (400 comunita'), PA3 (360 comunita')
+
+export vs tabelle, quota ai prosumer: 43800 terne (livello, scheda, metodo); scarto massimo per metodo = {'Cascading Tree': 0.0, 'Equal Split': 0.0, 'Pearson Key': 0.0, 'Proportional to Consumption': 0.0, 'Remuneration Model 1': 0.0, 'Shapley': 0.0, 'Similarity-Utilization': 0.0, 'Tri-level EP': 0.0, 'Variance Least Core': 0.0, 'Weighted Solidarity': 0.0}
+
+metodi esclusi dai grafici grezzi perche' l'export e' superato: []
+
+per ogni (comunita', indicatore) il migliore vale 1 e il peggiore 0: min max = 0.00e+00, min min = 1.000000
+
+scomposizione della varianza (pesata), per indicatore:
+                         eta2_penetrazione  eta2_taglia  residuo_interazione
+Indicatore                                                                  
+Gini                                 0.639        0.077                0.284
+FairnessIndex                        0.837        0.084                0.079
+Sigma                                0.825        0.074                0.101
+EccessoMax_EUR                       0.813        0.110                0.077
+CoalizioniInstabili                  0.761        0.080                0.159
+ForzaIncentivante                    0.817        0.133                0.049
+AllineamentoVirtu                    0.877        0.064                0.060
+AllineamentoVirtu_lordo              0.072        0.627                0.301

@@ -1,0 +1,41 @@
+InsiemeCriteri,Metodo,mediana,min,max,p10,p90,repliche,ic95_basso,ic95_alto,r00
+Equita(Gini) + Incentivo(IS) + Sostenibilita(VAN_min),Cascading Tree,0.0,0.0,0.190476,0.0,0.09999999000000008,20,0.0,0.047619,0.0
+Equita(Gini) + Incentivo(IS) + Sostenibilita(VAN_min),Equal Split,1.0,1.0,1.0,1.0,1.0,20,1.0,1.0,1.0
+Equita(Gini) + Incentivo(IS) + Sostenibilita(VAN_min),Pearson Key,0.428571,0.190476,0.571429,0.3761901,0.48095200000000005,20,0.380952,0.47619,0.714286
+Equita(Gini) + Incentivo(IS) + Sostenibilita(VAN_min),Proportional to Consumption,0.190476,0.0,0.380952,0.09047619000000001,0.3380949000000001,20,0.142857,0.238095,0.714286
+Equita(Gini) + Incentivo(IS) + Sostenibilita(VAN_min),Remuneration Model 1,0.809524,0.666667,0.952381,0.761905,0.904762,20,0.809524,0.857143,0.619048
+Equita(Gini) + Incentivo(IS) + Sostenibilita(VAN_min),Shapley,0.619048,0.52381,0.619048,0.571429,0.619048,20,0.619048,0.619048,0.619048
+Equita(Gini) + Incentivo(IS) + Sostenibilita(VAN_min),Similarity-Utilization,0.904762,0.809524,0.952381,0.857143,0.952381,20,0.904762,0.952381,0.952381
+Equita(Gini) + Incentivo(IS) + Sostenibilita(VAN_min),Tri-level EP,0.333333,0.142857,0.47619,0.190476,0.4333329000000001,20,0.333333,0.428571,0.666667
+Equita(Gini) + Incentivo(IS) + Sostenibilita(VAN_min),Variance Least Core,0.619048,0.52381,0.761905,0.5666671,0.6714289000000001,20,0.619048,0.666667,0.571429
+Equita(Gini) + Incentivo(IS) + Sostenibilita(VAN_min),Weighted Solidarity,0.0,0.0,0.0952381,0.0,0.004761900000000068,20,0.0,0.0,0.0
+Equita(Gini) + Incentivo(coseno lordo) + Sostenibilita(VAN_min),Cascading Tree,0.47619,0.190476,0.714286,0.3285711,0.619048,20,0.380952,0.52381,0.0
+Equita(Gini) + Incentivo(coseno lordo) + Sostenibilita(VAN_min),Equal Split,1.0,0.857143,1.0,0.904762,1.0,20,0.952381,1.0,1.0
+Equita(Gini) + Incentivo(coseno lordo) + Sostenibilita(VAN_min),Pearson Key,0.0,0.0,0.047619,0.0,0.047619,20,0.0,0.0,0.047619
+Equita(Gini) + Incentivo(coseno lordo) + Sostenibilita(VAN_min),Proportional to Consumption,0.0,0.0,0.0952381,0.0,0.047619,20,0.0,0.0,0.0952381
+Equita(Gini) + Incentivo(coseno lordo) + Sostenibilita(VAN_min),Remuneration Model 1,0.666667,0.52381,0.952381,0.571429,0.761905,20,0.619048,0.666667,0.666667
+Equita(Gini) + Incentivo(coseno lordo) + Sostenibilita(VAN_min),Shapley,0.142857,0.0,0.190476,0.047619,0.190476,20,0.0952381,0.142857,0.333333
+Equita(Gini) + Incentivo(coseno lordo) + Sostenibilita(VAN_min),Similarity-Utilization,0.0952381,0.047619,0.190476,0.047619,0.142857,20,0.047619,0.142857,0.47619
+Equita(Gini) + Incentivo(coseno lordo) + Sostenibilita(VAN_min),Tri-level EP,0.0,0.0,0.047619,0.0,0.004761900000000068,20,0.0,0.0,0.047619
+Equita(Gini) + Incentivo(coseno lordo) + Sostenibilita(VAN_min),Variance Least Core,0.142857,0.047619,0.285714,0.09047619000000001,0.285714,20,0.142857,0.190476,0.238095
+Equita(Gini) + Incentivo(coseno lordo) + Sostenibilita(VAN_min),Weighted Solidarity,0.0238095,0.0,0.285714,0.0,0.15238080000000015,20,0.0,0.047619,0.0
+Merito(FI) + Stabilita(Eccesso) + Incentivo(IS),Cascading Tree,0.047619,0.0,0.047619,0.04285710000000001,0.047619,20,0.047619,0.047619,0.047619
+Merito(FI) + Stabilita(Eccesso) + Incentivo(IS),Equal Split,0.0,0.0,0.047619,0.0,0.004761900000000068,20,0.0,0.0,0.047619
+Merito(FI) + Stabilita(Eccesso) + Incentivo(IS),Pearson Key,0.857143,0.666667,1.0,0.761905,0.952381,20,0.857143,0.904762,0.666667
+Merito(FI) + Stabilita(Eccesso) + Incentivo(IS),Proportional to Consumption,0.52381,0.380952,0.666667,0.428571,0.666667,20,0.47619,0.571429,0.428571
+Merito(FI) + Stabilita(Eccesso) + Incentivo(IS),Remuneration Model 1,0.3095235,0.238095,0.380952,0.238095,0.380952,20,0.285714,0.333333,0.0952381
+Merito(FI) + Stabilita(Eccesso) + Incentivo(IS),Shapley,0.142857,0.0,0.190476,0.047619,0.190476,20,0.047619,0.142857,0.047619
+Merito(FI) + Stabilita(Eccesso) + Incentivo(IS),Similarity-Utilization,0.07142855000000001,0.0,0.238095,0.0,0.19523790000000008,20,0.047619,0.142857,0.047619
+Merito(FI) + Stabilita(Eccesso) + Incentivo(IS),Tri-level EP,0.857143,0.571429,0.952381,0.7047622,0.9095239,20,0.761905,0.904762,0.571429
+Merito(FI) + Stabilita(Eccesso) + Incentivo(IS),Variance Least Core,1.0,0.952381,1.0,0.9952381,1.0,20,1.0,1.0,0.952381
+Merito(FI) + Stabilita(Eccesso) + Incentivo(IS),Weighted Solidarity,0.0,0.0,0.047619,0.0,0.004761900000000068,20,0.0,0.0,0.0
+Tutti i criteri normativi + IS + VAN_min,Cascading Tree,0.190476,0.047619,0.333333,0.09047619000000001,0.285714,20,0.142857,0.238095,0.047619
+Tutti i criteri normativi + IS + VAN_min,Equal Split,1.0,1.0,1.0,1.0,1.0,20,1.0,1.0,1.0
+Tutti i criteri normativi + IS + VAN_min,Pearson Key,0.857143,0.666667,1.0,0.714286,0.9095239,20,0.809524,0.857143,0.666667
+Tutti i criteri normativi + IS + VAN_min,Proportional to Consumption,0.5,0.380952,0.666667,0.380952,0.5761909000000001,20,0.428571,0.52381,0.428571
+Tutti i criteri normativi + IS + VAN_min,Remuneration Model 1,0.9285715,0.857143,1.0,0.857143,1.0,20,0.904762,0.952381,0.809524
+Tutti i criteri normativi + IS + VAN_min,Shapley,0.666667,0.619048,0.714286,0.666667,0.714286,20,0.666667,0.666667,0.619048
+Tutti i criteri normativi + IS + VAN_min,Similarity-Utilization,0.428571,0.238095,0.714286,0.3761901,0.619048,20,0.380952,0.52381,0.142857
+Tutti i criteri normativi + IS + VAN_min,Tri-level EP,0.7857145000000001,0.52381,0.952381,0.5666671,0.904762,20,0.714286,0.857143,0.571429
+Tutti i criteri normativi + IS + VAN_min,Variance Least Core,0.952381,0.809524,0.952381,0.904762,0.952381,20,0.904762,0.952381,0.857143
+Tutti i criteri normativi + IS + VAN_min,Weighted Solidarity,0.0,0.0,0.0952381,0.0,0.004761900000000068,20,0.0,0.0,0.0

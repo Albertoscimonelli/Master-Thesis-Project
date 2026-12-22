@@ -195,9 +195,10 @@ def costruisci(a):
     ncom = com[com.Replica == rep[0]].shape[0]
     S = {}
     verifica(nrep == 20, f"repliche attese 20, trovate {nrep}")
-    verifica(ncom == 295, f"comunita' per replica attese 295, trovate {ncom}")
+    verifica(ncom == a.comunita, f"comunita' per replica attese {a.comunita}, trovate {ncom}")
+    con100 = bool(base.Penetrazione_pct.max() >= 100)     # senza il 100% le fasce sono tre
     verifica(len(metodi) == 10 and "Nucleolo" not in metodi, "analisi unita: 10 metodi, senza Nucleolo")
-    verifica(len(taglie) == 7 and len(fasce) == 4, "griglia base 7 taglie x 4 fasce")
+    verifica(len(taglie) == 7 and len(fasce) == (4 if con100 else 3), "griglia base: 7 taglie x 4 fasce (3 senza il 100%)")
 
     # -------------------------------------------------------------- 1. disegno
     liv = com[com.Replica == rep[0]].groupby("Composizione").Membri.agg(["size", "min", "max"])
@@ -209,7 +210,7 @@ def costruisci(a):
         "<p>Ogni comunità è una simulazione deterministica di un anno orario (8760 ore, prezzi zonali MGP 2025, "
         "zona Nord). In ogni comunità i metodi si dividono lo stesso montepremi v(N), cioè l'incentivo sull'energia "
         "condivisa, e vengono giudicati con gli stessi indicatori. Il disegno ha tre assi: <b>taglia</b> "
-        f"({', '.join(str(t) for t in taglie)} membri), <b>penetrazione dei prosumer</b> (quattro fasce per taglia, "
+        f"({', '.join(str(t) for t in taglie)} membri), <b>penetrazione dei prosumer</b> ({'quattro' if con100 else 'tre'} fasce per taglia, "
         f"in media {', '.join(f'{fpen[f]:.0f}%' for f in fasce)}) e <b>composizione</b> (solo famiglie, più edifici "
         "pubblici PA1-PA3, più imprese ND1-ND3, oppure entrambi).</p>"
         "<p><b>Cosa sono le repliche.</b> Le schede dichiarano la composizione ISTAT dei nuclei (componenti × "
@@ -422,8 +423,8 @@ def costruisci(a):
                         f"{nm.replace(chr(10), ' ')} {n(serie(ia, ib).mediana.iloc[0])} → {n(serie(ia, ib).mediana.iloc[-1])}"
                         for ia, ib, nm in coppie) + ". <b>Uguaglianza contro incentivo</b> si approfondisce e resta negativa; "
                     "<b>merito contro incentivo</b> cambia segno; <b>merito contro stabilità</b> resta positivo a ogni penetrazione, ed è la "
-                    "coppia più allineata. La banda stretta dice che le famiglie estratte spostano poco questi valori, salvo "
-                    "al 100% di prosumer, dove le bande si allargano.")
+                    "coppia più allineata. La banda stretta dice che le famiglie estratte spostano poco questi valori"
+                    + (", salvo al 100% di prosumer, dove le bande si allargano." if con100 else "."))
     verifica((serie("FairnessIndex", "EccessoMax_EUR").mediana > 0.3).all(), "merito e stabilita' non concordano a ogni penetrazione")
     verifica((serie("Gini", "ForzaIncentivante").mediana < 0).all(), "uguaglianza e incentivo non sono negativi a ogni penetrazione")
     # per replica
@@ -696,7 +697,8 @@ def costruisci(a):
     S["qp_max"], S["qp_min"] = qs.max(), qs.min()
     f_qp = figura(fig, "Chi guadagna: quota ai prosumer rispetto alla loro quota di membri",
                   "Rapporto fra la quota di v(N) che va ai prosumer e la loro quota numerica (1 = ricevono quanto la loro numerosità; "
-                  "&gt; 1 = ricevono di più). Mediana fra le repliche. Al 100% di prosumer vale 1 per costruzione.",
+                  "&gt; 1 = ricevono di più). Mediana fra le repliche."
+                  + (" Al 100% di prosumer vale 1 per costruzione." if con100 else ""),
                   f"L'Equal Split dà ai prosumer esattamente la loro quota numerica. Il metodo che più li favorisce è <b>{e(qmax_m)}</b> "
                   f"({n(S['qp_max'])}× la quota numerica, in fascia {qmax_f}); quello che meno li favorisce è <b>{e(qmin_m)}</b> ({n(S['qp_min'])}×, "
                   f"in fascia {qmin_f}). Le chiavi di sincronismo (Pearson Key, Similarity-Utilization) e il Tri-level EP dirottano il premio verso i "
@@ -878,6 +880,7 @@ pre {{ white-space:pre-wrap; font-size:12.5px; background:var(--soft); padding:1
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--blocco", default=str(ROOT / "outputs/repliche/unito"))
+    ap.add_argument("--comunita", type=int, default=295)
     ap.add_argument("--uscita", default=str(ROOT / "outputs/report/RISULTATI_repliche_2026-11-03.html"))
     costruisci(ap.parse_args())
 

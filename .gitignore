@@ -363,3 +363,11 @@ outputs/repliche/unito/insieme/
 # le tabelle di MAIN2 che servono all'analisi (salva_tabelle_analisi.py, ~4 MB a replica)
 !outputs/repliche/unito/r[0-9]*/tabelle/
 outputs/tesi_finale_prova/
+
+# Analisi senza le comunita' al 100% di prosumer (CER_repliche/unisci_senza100.sh): si versionano
+# le tabelle dell'analisi, gli aggregati e i risultati finali. Export, tables/ e workspace restano
+# locali: gli export ripetono righe gia' in outputs/repliche/unito/rNN/export/.
+outputs/repliche_senza100/controllo/
+outputs/repliche_senza100/unito/r[0-9]*/*
+!outputs/repliche_senza100/unito/r[0-9]*/tabelle/
+outputs/repliche_senza100/unito/insieme/

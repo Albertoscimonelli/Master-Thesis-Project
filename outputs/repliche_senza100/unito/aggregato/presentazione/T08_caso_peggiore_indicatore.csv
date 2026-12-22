@@ -1,0 +1,11 @@
+Metodo,Tutte,H,H+PA,H+SME,H+PA+SME
+Shapley,Gini,Gini,AllineamentoVirtu,Gini,Gini
+Weighted Solidarity,AllineamentoVirtu,EccessoMax_EUR,AllineamentoVirtu,FairnessIndex,AllineamentoVirtu
+Variance Least Core,Gini,Gini,Gini,Gini,Gini
+Equal Split,AllineamentoVirtu_lordo,CoalizioniInstabili,AllineamentoVirtu_lordo,AllineamentoVirtu_lordo,Sigma
+Remuneration Model 1,ForzaIncentivante,CoalizioniInstabili,ForzaIncentivante,CoalizioniInstabili,ForzaIncentivante
+Pearson Key,Gini,Gini,Gini,Gini,Gini
+Proportional to Consumption,Gini,Gini,Gini,Gini,Gini
+Tri-level EP,Gini,Gini,Gini,Gini,Gini
+Cascading Tree,AllineamentoVirtu,ForzaIncentivante,ForzaIncentivante,ForzaIncentivante,AllineamentoVirtu
+Similarity-Utilization,Sigma,Gini,FairnessIndex,AllineamentoVirtu_lordo,FairnessIndex

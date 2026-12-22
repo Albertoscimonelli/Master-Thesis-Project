@@ -1,0 +1,101 @@
+Metodo,Indicatore,Comunita,Rimpianto_medio,Rimpianto_min,Rimpianto_max,Rimpianto_EUR_medio,Rimpianto_pct_vN_medio
+Cascading Tree,AllineamentoVirtu,11,0.989067,0.943856,1,NaN,NaN
+Cascading Tree,AllineamentoVirtu_lordo,11,0.0151411,0.00886211,0.0207617,NaN,NaN
+Cascading Tree,CoalizioniInstabili,11,0.949376,0.837559,1,NaN,NaN
+Cascading Tree,EI_orig,11,0.649002,0.571133,0.747883,NaN,NaN
+Cascading Tree,EccessoMax_EUR,11,0.308764,0.247327,0.403711,872.28,18.3975
+Cascading Tree,FairnessIndex,11,0.447835,0.350619,0.575133,NaN,NaN
+Cascading Tree,ForzaIncentivante,11,0.927446,0.841381,1,NaN,NaN
+Cascading Tree,Gini,11,0.649002,0.571133,0.747883,NaN,NaN
+Cascading Tree,Sigma,11,0.576648,0.504196,0.651558,NaN,NaN
+Cascading Tree,VAN_min_EUR,11,0.630873,0.588157,0.707803,2044.71,NaN
+Equal Split,AllineamentoVirtu,11,0.816763,0.616498,1,NaN,NaN
+Equal Split,AllineamentoVirtu_lordo,11,0.831978,0.65107,1,NaN,NaN
+Equal Split,CoalizioniInstabili,11,0.981028,0.928007,1,NaN,NaN
+Equal Split,EI_orig,11,0,0,0,NaN,NaN
+Equal Split,EccessoMax_EUR,11,0.809055,0.713977,0.934162,2291.6,48.2176
+Equal Split,FairnessIndex,11,0.81164,0.710561,0.947088,NaN,NaN
+Equal Split,ForzaIncentivante,11,0.712469,0.350456,1,NaN,NaN
+Equal Split,Gini,11,0,0,0,NaN,NaN
+Equal Split,Sigma,11,0.944446,0.891508,1,NaN,NaN
+Equal Split,VAN_min_EUR,11,0,0,0,0,NaN
+Pearson Key,AllineamentoVirtu,11,0.605557,0.567418,0.641836,NaN,NaN
+Pearson Key,AllineamentoVirtu_lordo,11,0.418032,0.349718,0.4865,NaN,NaN
+Pearson Key,CoalizioniInstabili,11,0.655035,0.531753,0.756054,NaN,NaN
+Pearson Key,EI_orig,11,0.950014,0.891759,0.973832,NaN,NaN
+Pearson Key,EccessoMax_EUR,11,0.0951826,0.0813955,0.121237,273.26,5.66125
+Pearson Key,FairnessIndex,11,0.254472,0.235795,0.269382,NaN,NaN
+Pearson Key,ForzaIncentivante,11,0.282521,0.199588,0.340076,NaN,NaN
+Pearson Key,Gini,11,0.950014,0.891759,0.973832,NaN,NaN
+Pearson Key,Sigma,11,0.270004,0.252883,0.292813,NaN,NaN
+Pearson Key,VAN_min_EUR,11,0.968896,0.850964,0.99682,3129.27,NaN
+Proportional to Consumption,AllineamentoVirtu,11,0.678748,0.636615,0.719921,NaN,NaN
+Proportional to Consumption,AllineamentoVirtu_lordo,11,0.338311,0.286647,0.403124,NaN,NaN
+Proportional to Consumption,CoalizioniInstabili,11,0.657332,0.478688,0.816011,NaN,NaN
+Proportional to Consumption,EI_orig,11,0.989006,0.968459,1,NaN,NaN
+Proportional to Consumption,EccessoMax_EUR,11,0.148943,0.114091,0.205382,429.01,8.85932
+Proportional to Consumption,FairnessIndex,11,0.217792,0.204474,0.242495,NaN,NaN
+Proportional to Consumption,ForzaIncentivante,11,0.438967,0.342525,0.49383,NaN,NaN
+Proportional to Consumption,Gini,11,0.989006,0.968459,1,NaN,NaN
+Proportional to Consumption,Sigma,11,0.268401,0.232624,0.339809,NaN,NaN
+Proportional to Consumption,VAN_min_EUR,11,0.982286,0.922963,0.997875,3175.13,NaN
+Remuneration Model 1,AllineamentoVirtu,11,0.975662,0.916094,1,NaN,NaN
+Remuneration Model 1,AllineamentoVirtu_lordo,11,0,0,0,NaN,NaN
+Remuneration Model 1,CoalizioniInstabili,11,0.851775,0.70733,0.951152,NaN,NaN
+Remuneration Model 1,EI_orig,11,0.881868,0.787296,1,NaN,NaN
+Remuneration Model 1,EccessoMax_EUR,11,0.276815,0.263095,0.296875,788.23,16.4938
+Remuneration Model 1,FairnessIndex,11,0.461842,0.435204,0.497985,NaN,NaN
+Remuneration Model 1,ForzaIncentivante,11,0.978212,0.910389,1,NaN,NaN
+Remuneration Model 1,Gini,11,0.881868,0.787296,1,NaN,NaN
+Remuneration Model 1,Sigma,11,0.547628,0.530923,0.576522,NaN,NaN
+Remuneration Model 1,VAN_min_EUR,11,0.88766,0.814834,1,2878.56,NaN
+Shapley,AllineamentoVirtu,11,0.752482,0.653019,0.831052,NaN,NaN
+Shapley,AllineamentoVirtu_lordo,11,0.181743,0.0889874,0.254771,NaN,NaN
+Shapley,CoalizioniInstabili,11,0.374396,0.249445,0.443278,NaN,NaN
+Shapley,EI_orig,11,0.823838,0.785599,0.874785,NaN,NaN
+Shapley,EccessoMax_EUR,11,0.0579086,0.0457711,0.0764704,166.47,3.4454
+Shapley,FairnessIndex,11,0.065406,0.0451301,0.0855161,NaN,NaN
+Shapley,ForzaIncentivante,11,0.636116,0.548967,0.689723,NaN,NaN
+Shapley,Gini,11,0.823838,0.785599,0.874785,NaN,NaN
+Shapley,Sigma,11,0.100715,0.0780735,0.127606,NaN,NaN
+Shapley,VAN_min_EUR,11,0.869161,0.824772,0.938874,2815.94,NaN
+Similarity-Utilization,AllineamentoVirtu,11,0,0,0,NaN,NaN
+Similarity-Utilization,AllineamentoVirtu_lordo,11,0.994669,0.94136,1,NaN,NaN
+Similarity-Utilization,CoalizioniInstabili,11,0.897179,0.801792,0.948249,NaN,NaN
+Similarity-Utilization,EI_orig,11,0.645112,0.432004,0.807556,NaN,NaN
+Similarity-Utilization,EccessoMax_EUR,11,1,1,1,2848.01,59.6407
+Similarity-Utilization,FairnessIndex,11,1,1,1,NaN,NaN
+Similarity-Utilization,ForzaIncentivante,11,0,0,0,NaN,NaN
+Similarity-Utilization,Gini,11,0.645112,0.432004,0.807556,NaN,NaN
+Similarity-Utilization,Sigma,11,0.994229,0.973941,1,NaN,NaN
+Similarity-Utilization,VAN_min_EUR,11,0.840866,0.279919,0.972551,2699.18,NaN
+Tri-level EP,AllineamentoVirtu,11,0.61841,0.579646,0.65685,NaN,NaN
+Tri-level EP,AllineamentoVirtu_lordo,11,0.416349,0.343821,0.490508,NaN,NaN
+Tri-level EP,CoalizioniInstabili,11,0.910255,0.802116,1,NaN,NaN
+Tri-level EP,EI_orig,11,0.984453,0.938356,1,NaN,NaN
+Tri-level EP,EccessoMax_EUR,11,0.0827839,0.0768379,0.088625,235.31,4.93271
+Tri-level EP,FairnessIndex,11,0.265653,0.24522,0.290202,NaN,NaN
+Tri-level EP,ForzaIncentivante,11,0.286626,0.181542,0.346301,NaN,NaN
+Tri-level EP,Gini,11,0.984453,0.938356,1,NaN,NaN
+Tri-level EP,Sigma,11,0.314781,0.296732,0.336397,NaN,NaN
+Tri-level EP,VAN_min_EUR,11,0.979359,0.883054,1,3163.97,NaN
+Variance Least Core,AllineamentoVirtu,11,0.712536,0.629652,0.766766,NaN,NaN
+Variance Least Core,AllineamentoVirtu_lordo,11,0.23506,0.154722,0.308443,NaN,NaN
+Variance Least Core,CoalizioniInstabili,11,0,0,0,NaN,NaN
+Variance Least Core,EI_orig,11,0.867092,0.840908,0.893937,NaN,NaN
+Variance Least Core,EccessoMax_EUR,11,0,0,0,0,0
+Variance Least Core,FairnessIndex,11,0,0,0,NaN,NaN
+Variance Least Core,ForzaIncentivante,11,0.552848,0.458571,0.611842,NaN,NaN
+Variance Least Core,Gini,11,0.867092,0.840908,0.893937,NaN,NaN
+Variance Least Core,Sigma,11,0,0,0,NaN,NaN
+Variance Least Core,VAN_min_EUR,11,0.940153,0.919581,0.960418,3043.94,NaN
+Weighted Solidarity,AllineamentoVirtu,11,0.736539,0.70186,0.805218,NaN,NaN
+Weighted Solidarity,AllineamentoVirtu_lordo,11,0.392495,0.319057,0.466329,NaN,NaN
+Weighted Solidarity,CoalizioniInstabili,11,0.605151,0.53135,0.673479,NaN,NaN
+Weighted Solidarity,EI_orig,11,0.610594,0.560714,0.640725,NaN,NaN
+Weighted Solidarity,EccessoMax_EUR,11,0.358473,0.278028,0.437103,1022.88,21.2927
+Weighted Solidarity,FairnessIndex,11,0.340916,0.256796,0.414554,NaN,NaN
+Weighted Solidarity,ForzaIncentivante,11,0.613797,0.476805,0.739636,NaN,NaN
+Weighted Solidarity,Gini,11,0.610594,0.560714,0.640725,NaN,NaN
+Weighted Solidarity,Sigma,11,0.275671,0.211368,0.346679,NaN,NaN
+Weighted Solidarity,VAN_min_EUR,11,0.799868,0.705801,0.869377,2575.86,NaN

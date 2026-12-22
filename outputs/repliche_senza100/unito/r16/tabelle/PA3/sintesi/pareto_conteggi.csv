@@ -1,0 +1,41 @@
+InsiemeCriteri,Metodo,VolteSulFronte,ComunitaValutate,QuotaSulFronte
+Equita(Gini) + Incentivo(IS) + Sostenibilita(VAN_min),Variance Least Core,0,18,0
+Equita(Gini) + Incentivo(IS) + Sostenibilita(VAN_min),Equal Split,18,18,1
+Equita(Gini) + Incentivo(IS) + Sostenibilita(VAN_min),Proportional to Consumption,0,18,0
+Equita(Gini) + Incentivo(IS) + Sostenibilita(VAN_min),Remuneration Model 1,0,18,0
+Equita(Gini) + Incentivo(IS) + Sostenibilita(VAN_min),Cascading Tree,0,18,0
+Equita(Gini) + Incentivo(IS) + Sostenibilita(VAN_min),Weighted Solidarity,1,18,0.0555556
+Equita(Gini) + Incentivo(IS) + Sostenibilita(VAN_min),Pearson Key,2,18,0.111111
+Equita(Gini) + Incentivo(IS) + Sostenibilita(VAN_min),Similarity-Utilization,18,18,1
+Equita(Gini) + Incentivo(IS) + Sostenibilita(VAN_min),Shapley,1,18,0.0555556
+Equita(Gini) + Incentivo(IS) + Sostenibilita(VAN_min),Tri-level EP,2,18,0.111111
+Equita(Gini) + Incentivo(coseno lordo) + Sostenibilita(VAN_min),Variance Least Core,11,18,0.611111
+Equita(Gini) + Incentivo(coseno lordo) + Sostenibilita(VAN_min),Equal Split,18,18,1
+Equita(Gini) + Incentivo(coseno lordo) + Sostenibilita(VAN_min),Proportional to Consumption,0,18,0
+Equita(Gini) + Incentivo(coseno lordo) + Sostenibilita(VAN_min),Remuneration Model 1,0,18,0
+Equita(Gini) + Incentivo(coseno lordo) + Sostenibilita(VAN_min),Cascading Tree,14,18,0.777778
+Equita(Gini) + Incentivo(coseno lordo) + Sostenibilita(VAN_min),Weighted Solidarity,17,18,0.944444
+Equita(Gini) + Incentivo(coseno lordo) + Sostenibilita(VAN_min),Pearson Key,0,18,0
+Equita(Gini) + Incentivo(coseno lordo) + Sostenibilita(VAN_min),Similarity-Utilization,5,18,0.277778
+Equita(Gini) + Incentivo(coseno lordo) + Sostenibilita(VAN_min),Shapley,17,18,0.944444
+Equita(Gini) + Incentivo(coseno lordo) + Sostenibilita(VAN_min),Tri-level EP,0,18,0
+Merito(FI) + Stabilita(Eccesso) + Incentivo(IS),Variance Least Core,12,18,0.666667
+Merito(FI) + Stabilita(Eccesso) + Incentivo(IS),Equal Split,0,18,0
+Merito(FI) + Stabilita(Eccesso) + Incentivo(IS),Proportional to Consumption,18,18,1
+Merito(FI) + Stabilita(Eccesso) + Incentivo(IS),Remuneration Model 1,15,18,0.833333
+Merito(FI) + Stabilita(Eccesso) + Incentivo(IS),Cascading Tree,0,18,0
+Merito(FI) + Stabilita(Eccesso) + Incentivo(IS),Weighted Solidarity,1,18,0.0555556
+Merito(FI) + Stabilita(Eccesso) + Incentivo(IS),Pearson Key,18,18,1
+Merito(FI) + Stabilita(Eccesso) + Incentivo(IS),Similarity-Utilization,12,18,0.666667
+Merito(FI) + Stabilita(Eccesso) + Incentivo(IS),Shapley,14,18,0.777778
+Merito(FI) + Stabilita(Eccesso) + Incentivo(IS),Tri-level EP,18,18,1
+Tutti i criteri normativi + IS + VAN_min,Variance Least Core,10,18,0.555556
+Tutti i criteri normativi + IS + VAN_min,Equal Split,18,18,1
+Tutti i criteri normativi + IS + VAN_min,Proportional to Consumption,18,18,1
+Tutti i criteri normativi + IS + VAN_min,Remuneration Model 1,17,18,0.944444
+Tutti i criteri normativi + IS + VAN_min,Cascading Tree,17,18,0.944444
+Tutti i criteri normativi + IS + VAN_min,Weighted Solidarity,18,18,1
+Tutti i criteri normativi + IS + VAN_min,Pearson Key,18,18,1
+Tutti i criteri normativi + IS + VAN_min,Similarity-Utilization,18,18,1
+Tutti i criteri normativi + IS + VAN_min,Shapley,18,18,1
+Tutti i criteri normativi + IS + VAN_min,Tri-level EP,18,18,1

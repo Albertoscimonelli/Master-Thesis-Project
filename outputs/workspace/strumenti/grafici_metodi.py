@@ -587,6 +587,7 @@ def f08_compromessi(tf, lab_fascia, out, tab):
 # ============================================================ F09: chi viene premiato
 def f09_prosumer(quote, lab_fascia, out, tab):
     q = quote[quote.Livello == BASE]
+    nota = "; 100% penetration omitted: ratio = 1" if (q.Penetrazione_pct == 100).any() else ""
     q = q[q.Fascia < q.Fascia.max()] if (q[q.Fascia == q.Fascia.max()].Penetrazione_pct == 100).all() else q
     metodi = ordina_metodi(q.Metodo.unique())
     taglie = sorted(q.Membri.unique())
@@ -613,7 +614,7 @@ def f09_prosumer(quote, lab_fascia, out, tab):
     h = [Line2D([], [], color=c, marker="o", ms=3, label=f"n = {n}") for c, n in zip(COL_TAGLIA, taglie)]
     fig.legend(handles=h, loc="lower center", ncol=len(h), frameon=False, bbox_to_anchor=(0.5, -0.01))
     fig.suptitle("Who is rewarded: > 1 = prosumers receive more than their head count\n"
-                 "(log scale above 0.05, linear below so that 0 is visible; 100% penetration omitted: ratio = 1)")
+                 f"(log scale above 0.05, linear below so that 0 is visible{nota})")
     fig.tight_layout(rect=(0, 0.04, 1, 1))
     salva(fig, out, "F09_quota_prosumer")
     q.to_csv(tab / "F09_quota_prosumer.csv", index=False)

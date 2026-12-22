@@ -9,6 +9,8 @@ Stato al 3 novembre 2026 ([manuale](../docs/MANUALE.md), §7.12-§7.14).
 | `repliche/unito/aggregato/` | Numeri in chiaro: `sintesi.md`, `robustezza.csv`, `van.csv`, `soglia.csv` |
 | `repliche/unito/rNN/` | Tabelle ed export di ogni replica, per rifare l'analisi |
 | `tesi_finale/` | Figure, tabelle LaTeX, `numeri_tesi.tex`, `conclusioni.csv` |
+| `repliche_senza100/unito/` | Come `repliche/unito/`, senza le comunità al 100% di prosumer (219 su 295 per replica) |
+| `tesi_finale_senza100/` | Come `tesi_finale/`, senza il 100%; in `differenze/` il confronto prima/dopo |
 | `report/RISULTATI_repliche_2026-11-03.html` | Rapporto commentato |
 
 ## Di supporto

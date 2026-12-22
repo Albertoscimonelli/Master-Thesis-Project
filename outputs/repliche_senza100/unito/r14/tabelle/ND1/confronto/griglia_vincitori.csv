@@ -1,0 +1,133 @@
+Indicatore,Membri,Fascia,Penetrazione_pct,Scheda,Vincitore,PrimiAPari,Distacco
+EI_orig,15,1,26.67,CER_11_4_0,Equal Split,Equal Split,0.221851
+EI_orig,15,2,53.33,CER_7_8_0,Equal Split,Equal Split,0.201882
+EI_orig,15,3,73.33,CER_4_11_0,Equal Split,Equal Split,0.201815
+EI_orig,18,1,27.78,CER_13_5_0,Equal Split,Equal Split,0.222205
+EI_orig,18,2,50,CER_9_9_0,Equal Split,Equal Split,0.223622
+EI_orig,18,3,77.78,CER_4_14_0,Equal Split,Equal Split,0.186246
+EI_orig,20,1,25,CER_15_5_0,Equal Split,Equal Split,0.240504
+EI_orig,20,2,50,CER_10_10_0,Equal Split,Equal Split,0.219102
+EI_orig,20,3,75,CER_5_15_0,Equal Split,Equal Split,0.196144
+EI_orig,25,1,28,CER_18_7_0,Equal Split,Equal Split,0.231437
+EI_orig,25,2,52,CER_12_13_0,Equal Split,Equal Split,0.21153
+EI_orig,25,3,76,CER_6_19_0,Equal Split,Equal Split,0.19989
+Gini,15,1,26.67,CER_11_4_0,Equal Split,Equal Split,0.221851
+Gini,15,2,53.33,CER_7_8_0,Equal Split,Equal Split,0.201882
+Gini,15,3,73.33,CER_4_11_0,Equal Split,Equal Split,0.201815
+Gini,18,1,27.78,CER_13_5_0,Equal Split,Equal Split,0.222205
+Gini,18,2,50,CER_9_9_0,Equal Split,Equal Split,0.223622
+Gini,18,3,77.78,CER_4_14_0,Equal Split,Equal Split,0.186246
+Gini,20,1,25,CER_15_5_0,Equal Split,Equal Split,0.240504
+Gini,20,2,50,CER_10_10_0,Equal Split,Equal Split,0.219102
+Gini,20,3,75,CER_5_15_0,Equal Split,Equal Split,0.196144
+Gini,25,1,28,CER_18_7_0,Equal Split,Equal Split,0.231437
+Gini,25,2,52,CER_12_13_0,Equal Split,Equal Split,0.21153
+Gini,25,3,76,CER_6_19_0,Equal Split,Equal Split,0.19989
+FairnessIndex,15,1,26.67,CER_11_4_0,(pari),Variance Least Core = Shapley,0.0200485
+FairnessIndex,15,2,53.33,CER_7_8_0,(pari),Variance Least Core = Proportional to Consumption,0.0292101
+FairnessIndex,15,3,73.33,CER_4_11_0,(pari),Variance Least Core = Proportional to Consumption = Shapley,0.00889807
+FairnessIndex,18,1,27.78,CER_13_5_0,Variance Least Core,Variance Least Core,0.0365167
+FairnessIndex,18,2,50,CER_9_9_0,Variance Least Core,Variance Least Core,0.0449588
+FairnessIndex,18,3,77.78,CER_4_14_0,(pari),Variance Least Core = Shapley = Proportional to Consumption,0.00249367
+FairnessIndex,20,1,25,CER_15_5_0,(pari),Remuneration Model 1 = Variance Least Core,0.0102078
+FairnessIndex,20,2,50,CER_10_10_0,Variance Least Core,Variance Least Core,0.0463639
+FairnessIndex,20,3,75,CER_5_15_0,(pari),Variance Least Core = Shapley = Proportional to Consumption,0.00258576
+FairnessIndex,25,1,28,CER_18_7_0,(pari),Variance Least Core = Remuneration Model 1,0.025086
+FairnessIndex,25,2,52,CER_12_13_0,(pari),Variance Least Core = Shapley,0.0422282
+FairnessIndex,25,3,76,CER_6_19_0,(pari),Variance Least Core = Shapley,0.0132587
+Sigma,15,1,26.67,CER_11_4_0,(pari),Shapley = Remuneration Model 1,0.000334768
+Sigma,15,2,53.33,CER_7_8_0,Variance Least Core,Variance Least Core,0.00679412
+Sigma,15,3,73.33,CER_4_11_0,(pari),Variance Least Core = Proportional to Consumption = Shapley,0.00538752
+Sigma,18,1,27.78,CER_13_5_0,(pari),Remuneration Model 1 = Shapley = Variance Least Core,0.00081791
+Sigma,18,2,50,CER_9_9_0,(pari),Variance Least Core = Shapley,0.0054582
+Sigma,18,3,77.78,CER_4_14_0,(pari),Variance Least Core = Shapley,0.00555493
+Sigma,20,1,25,CER_15_5_0,Remuneration Model 1,Remuneration Model 1,0.0068138
+Sigma,20,2,50,CER_10_10_0,(pari),Variance Least Core = Shapley,0.0043311
+Sigma,20,3,75,CER_5_15_0,(pari),Variance Least Core = Shapley,0.00527211
+Sigma,25,1,28,CER_18_7_0,(pari),Remuneration Model 1 = Shapley,0.00353767
+Sigma,25,2,52,CER_12_13_0,(pari),Variance Least Core = Shapley,0.0040902
+Sigma,25,3,76,CER_6_19_0,(pari),Variance Least Core = Shapley,0.00434078
+InclusioneLIHC,15,1,26.67,CER_11_4_0,,,NaN
+InclusioneLIHC,15,2,53.33,CER_7_8_0,,,NaN
+InclusioneLIHC,15,3,73.33,CER_4_11_0,,,NaN
+InclusioneLIHC,18,1,27.78,CER_13_5_0,,,NaN
+InclusioneLIHC,18,2,50,CER_9_9_0,,,NaN
+InclusioneLIHC,18,3,77.78,CER_4_14_0,,,NaN
+InclusioneLIHC,20,1,25,CER_15_5_0,,,NaN
+InclusioneLIHC,20,2,50,CER_10_10_0,,,NaN
+InclusioneLIHC,20,3,75,CER_5_15_0,,,NaN
+InclusioneLIHC,25,1,28,CER_18_7_0,Tri-level EP,Tri-level EP,0.427939
+InclusioneLIHC,25,2,52,CER_12_13_0,(pari),Tri-level EP = Pearson Key,0.354132
+InclusioneLIHC,25,3,76,CER_6_19_0,(pari),Tri-level EP = Pearson Key,0.276006
+EccessoMax_EUR,15,1,26.67,CER_11_4_0,(pari),Variance Least Core = Proportional to Consumption = Tri-level EP = Remuneration Model 1,30.127
+EccessoMax_EUR,15,2,53.33,CER_7_8_0,(pari),Variance Least Core = Proportional to Consumption = Tri-level EP = Shapley,8.56813
+EccessoMax_EUR,15,3,73.33,CER_4_11_0,(pari),Variance Least Core = Proportional to Consumption = Shapley = Tri-level EP,25.6468
+EccessoMax_EUR,18,1,27.78,CER_13_5_0,(pari),Variance Least Core = Proportional to Consumption = Tri-level EP,51.5471
+EccessoMax_EUR,18,2,50,CER_9_9_0,(pari),Variance Least Core = Proportional to Consumption = Tri-level EP = Shapley,28.0277
+EccessoMax_EUR,18,3,77.78,CER_4_14_0,(pari),Variance Least Core = Shapley = Proportional to Consumption = Tri-level EP,13.687
+EccessoMax_EUR,20,1,25,CER_15_5_0,(pari),Variance Least Core = Proportional to Consumption = Remuneration Model 1 = Tri-level EP,63.2381
+EccessoMax_EUR,20,2,50,CER_10_10_0,(pari),Variance Least Core = Proportional to Consumption = Shapley = Tri-level EP,33.1735
+EccessoMax_EUR,20,3,75,CER_5_15_0,(pari),Variance Least Core = Shapley = Proportional to Consumption = Tri-level EP,15.2825
+EccessoMax_EUR,25,1,28,CER_18_7_0,(pari),Variance Least Core = Proportional to Consumption = Remuneration Model 1,87.2036
+EccessoMax_EUR,25,2,52,CER_12_13_0,(pari),Variance Least Core = Shapley = Proportional to Consumption,70.4438
+EccessoMax_EUR,25,3,76,CER_6_19_0,(pari),Variance Least Core = Shapley,24.4638
+CoalizioniInstabili,15,1,26.67,CER_11_4_0,(pari),Variance Least Core = Proportional to Consumption,1220
+CoalizioniInstabili,15,2,53.33,CER_7_8_0,(pari),Variance Least Core = Proportional to Consumption,21
+CoalizioniInstabili,15,3,73.33,CER_4_11_0,(pari),Variance Least Core = Proportional to Consumption,742
+CoalizioniInstabili,18,1,27.78,CER_13_5_0,(pari),Variance Least Core = Shapley,11553
+CoalizioniInstabili,18,2,50,CER_9_9_0,(pari),Variance Least Core = Proportional to Consumption,5273
+CoalizioniInstabili,18,3,77.78,CER_4_14_0,(pari),Variance Least Core = Shapley,4984
+CoalizioniInstabili,20,1,25,CER_15_5_0,(pari),Variance Least Core = Remuneration Model 1 = Shapley,31495
+CoalizioniInstabili,20,2,50,CER_10_10_0,(pari),Variance Least Core = Proportional to Consumption,26044
+CoalizioniInstabili,20,3,75,CER_5_15_0,(pari),Variance Least Core = Shapley,14640
+CoalizioniInstabili,25,1,28,CER_18_7_0,(pari),Variance Least Core = Remuneration Model 1 = Shapley,685648
+CoalizioniInstabili,25,2,52,CER_12_13_0,Variance Least Core,Variance Least Core,1949670
+CoalizioniInstabili,25,3,76,CER_6_19_0,(pari),Variance Least Core = Shapley,1227070
+ForzaIncentivante,15,1,26.67,CER_11_4_0,(pari),Pearson Key = Tri-level EP = Similarity-Utilization,0.0258142
+ForzaIncentivante,15,2,53.33,CER_7_8_0,(pari),Pearson Key = Similarity-Utilization = Tri-level EP,0.0203757
+ForzaIncentivante,15,3,73.33,CER_4_11_0,(pari),Pearson Key = Similarity-Utilization = Tri-level EP,0.0103119
+ForzaIncentivante,18,1,27.78,CER_13_5_0,(pari),Pearson Key = Tri-level EP = Similarity-Utilization,0.0189052
+ForzaIncentivante,18,2,50,CER_9_9_0,(pari),Pearson Key = Tri-level EP = Similarity-Utilization,0.0231111
+ForzaIncentivante,18,3,77.78,CER_4_14_0,(pari),Similarity-Utilization = Pearson Key,0.0888402
+ForzaIncentivante,20,1,25,CER_15_5_0,(pari),Pearson Key = Tri-level EP = Similarity-Utilization,0.0203653
+ForzaIncentivante,20,2,50,CER_10_10_0,(pari),Pearson Key = Tri-level EP = Similarity-Utilization,0.0208251
+ForzaIncentivante,20,3,75,CER_5_15_0,(pari),Similarity-Utilization = Pearson Key = Tri-level EP,0.0795284
+ForzaIncentivante,25,1,28,CER_18_7_0,(pari),Pearson Key = Tri-level EP = Similarity-Utilization,0.010696
+ForzaIncentivante,25,2,52,CER_12_13_0,(pari),Pearson Key = Tri-level EP = Similarity-Utilization,0.0211088
+ForzaIncentivante,25,3,76,CER_6_19_0,(pari),Pearson Key = Similarity-Utilization = Tri-level EP,0.0042651
+AllineamentoVirtu,15,1,26.67,CER_11_4_0,Similarity-Utilization,Similarity-Utilization,0.237391
+AllineamentoVirtu,15,2,53.33,CER_7_8_0,Similarity-Utilization,Similarity-Utilization,0.158462
+AllineamentoVirtu,15,3,73.33,CER_4_11_0,(pari),Similarity-Utilization = Pearson Key = Tri-level EP,0.109105
+AllineamentoVirtu,18,1,27.78,CER_13_5_0,Similarity-Utilization,Similarity-Utilization,0.183787
+AllineamentoVirtu,18,2,50,CER_9_9_0,Similarity-Utilization,Similarity-Utilization,0.162513
+AllineamentoVirtu,18,3,77.78,CER_4_14_0,(pari),Similarity-Utilization = Pearson Key = Tri-level EP,0.0201966
+AllineamentoVirtu,20,1,25,CER_15_5_0,Similarity-Utilization,Similarity-Utilization,0.21654
+AllineamentoVirtu,20,2,50,CER_10_10_0,Similarity-Utilization,Similarity-Utilization,0.142024
+AllineamentoVirtu,20,3,75,CER_5_15_0,(pari),Similarity-Utilization = Pearson Key = Tri-level EP,0.0237088
+AllineamentoVirtu,25,1,28,CER_18_7_0,Similarity-Utilization,Similarity-Utilization,0.215956
+AllineamentoVirtu,25,2,52,CER_12_13_0,Similarity-Utilization,Similarity-Utilization,0.164714
+AllineamentoVirtu,25,3,76,CER_6_19_0,(pari),Similarity-Utilization = Pearson Key = Tri-level EP,0.0926346
+AllineamentoVirtu_lordo,15,1,26.67,CER_11_4_0,(pari),Shapley = Remuneration Model 1 = Variance Least Core,0.0302287
+AllineamentoVirtu_lordo,15,2,53.33,CER_7_8_0,(pari),Remuneration Model 1 = Shapley = Variance Least Core,0.0300013
+AllineamentoVirtu_lordo,15,3,73.33,CER_4_11_0,Remuneration Model 1,Remuneration Model 1,0.101067
+AllineamentoVirtu_lordo,18,1,27.78,CER_13_5_0,(pari),Shapley = Remuneration Model 1,0.0765298
+AllineamentoVirtu_lordo,18,2,50,CER_9_9_0,Remuneration Model 1,Remuneration Model 1,0.0802344
+AllineamentoVirtu_lordo,18,3,77.78,CER_4_14_0,(pari),Cascading Tree = Remuneration Model 1,0.0463642
+AllineamentoVirtu_lordo,20,1,25,CER_15_5_0,(pari),Shapley = Variance Least Core = Remuneration Model 1,0.0195194
+AllineamentoVirtu_lordo,20,2,50,CER_10_10_0,Remuneration Model 1,Remuneration Model 1,0.0735679
+AllineamentoVirtu_lordo,20,3,75,CER_5_15_0,(pari),Cascading Tree = Remuneration Model 1,0.0602298
+AllineamentoVirtu_lordo,25,1,28,CER_18_7_0,(pari),Shapley = Remuneration Model 1,0.046342
+AllineamentoVirtu_lordo,25,2,52,CER_12_13_0,Remuneration Model 1,Remuneration Model 1,0.0726865
+AllineamentoVirtu_lordo,25,3,76,CER_6_19_0,(pari),Remuneration Model 1 = Cascading Tree,0.0422035
+VAN_min_EUR,15,1,26.67,CER_11_4_0,Equal Split,Equal Split,647.554
+VAN_min_EUR,15,2,53.33,CER_7_8_0,Equal Split,Equal Split,464.373
+VAN_min_EUR,15,3,73.33,CER_4_11_0,Equal Split,Equal Split,320.263
+VAN_min_EUR,18,1,27.78,CER_13_5_0,Equal Split,Equal Split,638.246
+VAN_min_EUR,18,2,50,CER_9_9_0,Equal Split,Equal Split,466.457
+VAN_min_EUR,18,3,77.78,CER_4_14_0,Equal Split,Equal Split,183.818
+VAN_min_EUR,20,1,25,CER_15_5_0,Equal Split,Equal Split,601.558
+VAN_min_EUR,20,2,50,CER_10_10_0,Equal Split,Equal Split,396.181
+VAN_min_EUR,20,3,75,CER_5_15_0,Equal Split,Equal Split,174.153
+VAN_min_EUR,25,1,28,CER_18_7_0,Equal Split,Equal Split,511.146
+VAN_min_EUR,25,2,52,CER_12_13_0,Equal Split,Equal Split,390.988
+VAN_min_EUR,25,3,76,CER_6_19_0,Equal Split,Equal Split,207.948

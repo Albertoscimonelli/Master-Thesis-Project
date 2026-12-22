@@ -62,6 +62,16 @@ Le variabili `MAIN2_*`, i tempi e i requisiti (Optimization Toolbox) sono in
 |---|---|
 | `MAIN2.m` | Punto d'ingresso dell'analisi |
 | `MAIN.m` | Versione precedente, solo storica: i suoi numeri non vanno citati |
+| `imposta_percorsi.m` | Aggiunge `funzioni/` e `test/` al path; va eseguito prima di usare una funzione a mano |
+| `funzioni/dati/` | Lettura di schede, profili e prezzi |
+| `funzioni/layer1_valorizzazione/` | Tariffa incentivante, scaglione, fattore F |
+| `funzioni/layer2_allocazione/` | Metodi di ripartizione e v(S) |
+| `funzioni/indicatori/` | Equità, stabilità, forza incentivante, soglia, VAN |
+| `funzioni/confronto_comunita/` | Accordo fra indicatori, inversioni, trade-off |
+| `funzioni/grafici/`, `funzioni/salvataggio/` | Figure e tabelle su file |
+| `funzioni/solo_main1/` | Usate solo da `MAIN.m` e dai test |
+| `funzioni/dimensionamento_pv/` | `optimizer_PV.m` e `pv_*.m` |
+| `test/` | Test e controlli di regressione |
 | `CER_configuration/` | Schede delle comunità e scenario economico |
 | `CER_configuration_PA/`, `CER_configuration_IND/` | Schede con PA e con imprese |
 | `CER_repliche/` | Repliche dei partecipanti e analisi completa |

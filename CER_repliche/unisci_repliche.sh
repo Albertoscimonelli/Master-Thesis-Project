@@ -44,7 +44,7 @@ for R in "$@"; do
     echo "$(date '+%F %T') r$NN avvio" >> "$OUT/avanzamento.txt"
     # cellstr e apici singoli: matlab -batch lanciato da bash perde le virgolette doppie
     BLOCCHI="{'outputs/repliche/fino15/r$NN/checkpoint.mat','outputs/repliche/da18/r$NN/checkpoint.mat','outputs/repliche/da20a25/r$NN/checkpoint.mat'}"
-    matlab -batch "addpath('CER_repliche'); addpath('outputs/workspace/strumenti'); unisci_blocchi('$RAD', $BLOCCHI, '$SUF', 25)" \
+    matlab -batch "imposta_percorsi; addpath('CER_repliche'); addpath('outputs/workspace/strumenti'); unisci_blocchi('$RAD', $BLOCCHI, '$SUF', 25)" \
         > "$DEST/unisci.log" 2>&1
     ESITO=$?
     if [ $ESITO -eq 0 ]; then

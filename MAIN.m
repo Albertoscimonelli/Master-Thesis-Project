@@ -1,5 +1,6 @@
 clear; clc;
 close all;
+imposta_percorsi;   % funzioni/ e test/
 
 %% ========================================================================
 %  MAIN.m  -  Analisi energetica ed economica della CER
